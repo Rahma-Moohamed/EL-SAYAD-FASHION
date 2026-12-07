@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ page_title }} | EL SAYAD FASHION</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; background: #f4f6f8; color: #1d2b3c; font-family: Tahoma, Arial, sans-serif; }
+        header { padding: 20px max(5%, calc((100% - 1100px)/2)); background: #14263b; color: #fff; border-bottom: 3px solid #c6a15b; }
+        header a { color: inherit; text-decoration: none; font: bold 19px Georgia, serif; letter-spacing: 3px; }
+        main { width: min(760px, calc(100% - 32px)); margin: 42px auto 70px; }
+        .back { color: #657384; text-decoration: none; font-size: 13px; }
+        .back:hover { color: #a47c45; }
+        .card { margin-top: 18px; padding: clamp(22px, 5vw, 42px); border: 1px solid #e8ebee; border-radius: 16px; background: #fff; box-shadow: 0 12px 32px #132a400b; }
+        .eyebrow { color: #a47c45; font-size: 12px; font-weight: bold; }
+        h1 { margin: 8px 0; font-size: 30px; }
+        .intro { margin: 0 0 28px; color: #77808c; line-height: 1.8; }
+        .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+        .field { margin: 0 0 18px; }
+        .field-wide { grid-column: 1 / -1; }
+        label { display: block; margin-bottom: 8px; font-size: 13px; font-weight: bold; }
+        .form-control { width: 100%; min-height: 45px; padding: 11px 12px; border: 1px solid #dfe3e8; border-radius: 9px; color: #263445; background: #fff; font: inherit; }
+        textarea.form-control { resize: vertical; }
+        .form-control:focus { outline: none; border-color: #b48b50; box-shadow: 0 0 0 3px #d5ad6226; }
+        .field-checkbox { align-self: center; }
+        .field-checkbox label { display: inline; }
+        .form-check-input { width: 18px; height: 18px; vertical-align: middle; accent-color: #a47c45; }
+        .errorlist { margin: 6px 0 0; padding-right: 18px; color: #b42330; font-size: 12px; }
+        .error-summary { margin-bottom: 18px; padding: 12px 14px; border-radius: 8px; background: #fff0f0; color: #a62f38; }
+        .buttons { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+        .submit { min-height: 46px; padding: 0 22px; border: 0; border-radius: 9px; background: #14263b; color: #fff; font: bold 14px Tahoma, Arial, sans-serif; cursor: pointer; }
+        .submit:hover { background: #a47c45; }
+        .cancel { color: #657384; text-decoration: none; font-size: 14px; }
+        @media(max-width: 560px) { .fields { grid-template-columns: 1fr; } .fields p:has(#id_description) { grid-column: auto; } .buttons { align-items: stretch; flex-direction: column; } .submit { width: 100%; } .cancel { text-align: center; padding: 10px; } }
+    </style>
+    <link rel="stylesheet" href="{% static 'products/site-background.css' %}">
+</head>
+<body>
+    <header><a href="{% url 'manage_products' %}">EL SAYAD · FASHION</a></header>
+    <main>
+        <a class="back" href="{% url 'manage_products' %}">← العودة إلى إدارة المنتجات</a>
+        <section class="card">
+            <span class="eyebrow">إدارة الكتالوج</span>
+            <h1>{{ page_title }}</h1>
+            <p class="intro">أكمل بيانات المنتج، ويمكنك تغيير حالة توفره للبيع في أي وقت.</p>
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                {% if form.errors %}<div class="error-summary">يرجى مراجعة الحقول المحددة وتصحيح البيانات.</div>{% endif %}
+                <div class="fields">
+                    {% for field in form %}
+                        <div class="field{% if field.name == 'description' %} field-wide{% endif %}{% if field.name == 'available' %} field-checkbox{% endif %}">
+                            {{ field.label_tag }}
+                            {{ field }}
+                            {{ field.errors }}
+                        </div>
+                    {% endfor %}
+                </div>
+                <div class="buttons">
+                    <button class="submit" type="submit">{{ submit_label }}</button>
+                    <a class="cancel" href="{% url 'manage_products' %}">إلغاء والعودة</a>
+                </div>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,625 @@
+
+<!DOCTYPE html>
+{% load static %}
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>المنتجات | EL SAYAD FASHION</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Tahoma, Arial, sans-serif;
+            background: #f7f7f5;
+            color: #263445;
+        }
+
+        /* HEADER */
+
+        header {
+            background: #14263b;
+            color: white;
+            padding: 22px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            border-bottom: 3px solid #c6a15b;
+        }
+
+        .logo {
+            text-align: center;
+        }
+
+        .logo h1 {
+            font-family: Georgia, serif;
+            font-size: 30px;
+            letter-spacing: 3px;
+            margin: 0;
+        }
+
+        .logo span {
+            color: #d5ad62;
+            font-size: 15px;
+            letter-spacing: 5px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: bold;
+            transition: .3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #d5ad62;
+        }
+
+        .account-link {
+            background: #d5ad62;
+            color: #14263b;
+            padding: 9px 14px;
+            border-radius: 999px;
+        }
+
+        nav form {
+            margin: 0;
+        }
+
+        nav button.account-link {
+            border: 0;
+            font: bold 14px Tahoma, Arial, sans-serif;
+            cursor: pointer;
+        }
+
+        nav a.account-link:hover {
+            color: #14263b;
+            background: #f0cc7d;
+        }
+
+        /* PAGE BANNER */
+
+        .page-banner {
+            background: #eae7df;
+            padding: 45px 15px;
+            text-align: center;
+            border-bottom: 1px solid #ddd5c6;
+        }
+
+        .page-banner h2 {
+            font-size: 32px;
+            margin: 0 0 12px;
+            color: #14263b;
+        }
+
+        .page-banner p {
+            color: #777;
+            margin: 0;
+            line-height: 1.8;
+        }
+
+        /* CONTAINER */
+
+        .container {
+            max-width: 1250px;
+            margin: 35px auto;
+            padding: 15px;
+        }
+
+        /* FILTER */
+
+        .filter-box {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            margin-bottom: 35px;
+            box-shadow: 0 3px 15px #00000008;
+            border: 1px solid #eee9df;
+        }
+
+        .filter {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .filter label {
+            font-weight: bold;
+        }
+
+        .filter select, .filter input {
+            min-width: 190px;
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            background: #fafafa;
+            font-family: inherit;
+            color: #263445;
+        }
+
+        .filter input { padding: 13px; border: 1px solid #ddd; border-radius: 7px; background: #fafafa; font-family: inherit; color: #263445; }
+
+        .filter button {
+            background: #a47c45;
+            color: white;
+            border: none;
+            padding: 13px 27px;
+            border-radius: 7px;
+            font-family: inherit;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .filter button:hover {
+            background: #856237;
+        }
+
+        .reset {
+            color: #263445;
+            text-decoration: none;
+            padding: 10px;
+        }
+
+        /* PRODUCTS TITLE */
+
+        .products-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .products-heading h3 {
+            font-size: 22px;
+            margin: 0;
+        }
+
+        .products-heading span {
+            color: #a47c45;
+            font-size: 14px;
+        }
+
+        /* PRODUCTS GRID */
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 23px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #eee;
+            box-shadow: 0 4px 15px #00000009;
+            transition: .3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px #00000015;
+        }
+
+        .image-link {
+            height: 270px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f5f5f3;
+            padding: 12px;
+            text-decoration: none;
+        }
+
+        .card img {
+            width: 100%;
+            height: 270px;
+            object-fit: contain;
+            display: block;
+            transition: .3s;
+        }
+
+        .card-info {
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .card-info h3 {
+            font-size: 17px;
+            margin: 0 0 12px;
+            color: #263445;
+        }
+
+        .category {
+            color: #888;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .price {
+            color: #a47c45;
+            font-size: 19px;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .details {
+            display: block;
+            background: #14263b;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 7px;
+            font-weight: bold;
+            transition: .3s;
+            margin-top: auto;
+        }
+
+        .details:hover {
+            background: #a47c45;
+        }
+
+        /* EMPTY */
+
+        .empty {
+            background: white;
+            border-radius: 12px;
+            padding: 55px 20px;
+            text-align: center;
+            color: #777;
+            grid-column: 1 / -1;
+        }
+
+        .empty h3 {
+            color: #263445;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #14263b;
+            color: white;
+            text-align: center;
+            padding: 28px 15px;
+            margin-top: 65px;
+            border-top: 3px solid #c6a15b;
+            line-height: 2;
+        }
+
+        footer span {
+            color: #d5ad62;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 950px) {
+
+            .products {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+        }
+
+        @media(max-width: 650px) {
+
+            header {
+                justify-content: center;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .products {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+            }
+
+            .image-link {
+                height: 190px;
+            }
+
+            .card img {
+                height: 190px;
+            }
+
+            .card-info {
+                padding: 12px;
+            }
+
+            .card-info h3 {
+                font-size: 14px;
+            }
+
+            .price {
+                font-size: 16px;
+            }
+
+            .page-banner h2 {
+                font-size: 25px;
+            }
+
+            .filter select {
+                width: 100%;
+            }
+
+            .filter input { padding: 13px; border: 1px solid #ddd; border-radius: 7px; background: #fafafa; font-family: inherit; color: #263445; }
+
+        .filter button {
+                flex: 1;
+            }
+
+        }
+
+    
+        .page-banner {
+            background: linear-gradient(90deg, rgba(12,29,48,.88), rgba(12,29,48,.52)), url("{% static 'products/children-denim-hero.png' %}") center/cover no-repeat;
+            padding: 75px 15px; border-bottom: 3px solid #c6a15b;
+        }
+        .page-banner h2, .page-banner p { color: #fff; }
+        .page-banner p { color: #f0d59c; }
+
+</style>
+    <link rel="stylesheet" href="{% static 'products/site-background.css' %}">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="logo">
+            <h1>EL SAYAD</h1>
+            <span>FASHION</span>
+        </div>
+
+        <nav>
+
+            <a href="{% url 'home' %}">
+                الرئيسية
+            </a>
+
+            <a href="{% url 'boys' %}"
+               {% if gender == 'BOYS' %}class="active"{% endif %}>
+                الأولادي
+            </a>
+
+            <a href="{% url 'girls' %}"
+               {% if gender == 'GIRLS' %}class="active"{% endif %}>
+                البناتي
+            </a>
+
+            <a href="{% url 'product_list' %}">
+                جميع المنتجات
+            </a>
+
+            <a href="{% url 'contact' %}">
+                تواصل معنا
+            </a>
+            <a href="{% url 'cart' %}">سلة التسوق</a>
+            {% if user.is_staff %}
+                <a class="account-link" href="{% url 'manage_products' %}">إدارة المنتجات</a>
+            {% endif %}
+            {% if user.is_authenticated %}
+                <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button class="account-link" type="submit">تسجيل الخروج</button>
+                </form>
+            {% else %}
+                <a class="account-link" href="{% url 'login' %}">دخول العملاء</a>
+            {% endif %}
+
+        </nav>
+
+    </header>
+
+
+    <!-- PAGE BANNER -->
+
+    <section class="page-banner">
+
+        <h2>
+            {% if gender == 'BOYS' %}
+                مجموعة الأولادي
+            {% elif gender == 'GIRLS' %}
+                مجموعة البناتي
+            {% else %}
+                جميع المنتجات
+            {% endif %}
+        </h2>
+
+        <p>
+            اكتشفوا أحدث موديلات الصياد للأزياء
+            واختاروا ما يناسبكم
+        </p>
+
+    </section>
+
+
+    <div class="container">
+
+        <!-- FILTER -->
+
+        <div class="filter-box">
+
+            <form method="GET" class="filter">
+
+                <label for="search-products">ابحث عن منتج:</label>
+                <input id="search-products" type="search" name="q" value="{{ search_query }}" placeholder="اسم المنتج أو وصفه">
+
+                <label>التصنيف:</label>
+
+                <select name="category">
+
+                    <option value="">
+                        جميع التصنيفات
+                    </option>
+
+                    {% for value, label in categories %}
+
+                        <option value="{{ value }}"
+                            {% if selected_category == value %}
+                                selected
+                            {% endif %}>
+
+                            {{ label }}
+
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+                <label>ترتيب حسب:</label>
+                <select name="sort">
+                    <option value="newest" {% if selected_sort == 'newest' %}selected{% endif %}>الأحدث</option>
+                    <option value="price_low" {% if selected_sort == 'price_low' %}selected{% endif %}>السعر: من الأقل للأعلى</option>
+                    <option value="price_high" {% if selected_sort == 'price_high' %}selected{% endif %}>السعر: من الأعلى للأقل</option>
+                </select>
+
+                <button type="submit">
+                    بحث وتصفية
+                </button>
+
+                <a class="reset"
+                   href="{% if gender == 'BOYS' %}{% url 'boys' %}{% elif gender == 'GIRLS' %}{% url 'girls' %}{% else %}{% url 'product_list' %}{% endif %}">
+
+                    إلغاء الفلتر
+
+                </a>
+
+            </form>
+
+        </div>
+
+
+        <!-- PRODUCTS HEADING -->
+
+        <div class="products-heading">
+
+            <h3>منتجاتنا</h3>
+
+            <span>
+                عدد المنتجات: {{ products|length }}
+            </span>
+
+        </div>
+
+
+        <!-- PRODUCTS -->
+
+        <div class="products">
+
+            {% for product in products %}
+
+                <div class="card">
+
+                    <a class="image-link"
+                       href="{% url 'product_detail' product.id %}">
+
+                        {% if product.image %}
+
+                            <img src="{{ product.image.url }}"
+                                 alt="{{ product.name }}">
+
+                        {% else %}
+
+                            <div class="empty">
+                                لا توجد صورة
+                            </div>
+
+                        {% endif %}
+
+                    </a>
+
+
+                    <div class="card-info">
+
+                        <h3>
+                            {{ product.name }}
+                        </h3>
+
+                        <p class="category">
+                            {{ product.get_category_display }}
+                        </p>
+
+                        <div class="price">
+                            {{ product.price }} جنيه
+                        </div>
+
+                        <a class="details"
+                           href="{% url 'product_detail' product.id %}">
+
+                            عرض التفاصيل
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <div class="empty">
+
+                    <h3>
+                        لا توجد منتجات حاليًا
+                    </h3>
+
+                    <p>
+                        جربوا اختيار تصنيف آخر أو تصفحوا جميع المنتجات.
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <strong>EL SAYAD FASHION</strong>
+
+        <br>
+
+        الصياد للأزياء © 2026
+
+        <br>
+
+        <span>الأناقة تبدأ من هنا</span>
+
+    </footer>
+
+</body>
+</html>

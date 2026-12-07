@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>إدارة المنتجات | EL SAYAD FASHION</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; background: #f4f6f8; color: #1d2b3c; font-family: Tahoma, Arial, sans-serif; }
+        header { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px max(5%, calc((100% - 1220px)/2)); background: #14263b; color: #fff; border-bottom: 3px solid #c6a15b; }
+        .brand { font: bold 20px Georgia, serif; letter-spacing: 3px; white-space: nowrap; }
+        .brand span { display: block; margin-top: 5px; color: #d5ad62; font: 11px Tahoma, Arial, sans-serif; letter-spacing: 5px; text-align: center; }
+        nav { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+        nav a, nav button { color: #fff; text-decoration: none; font: bold 13px Tahoma, Arial, sans-serif; }
+        nav a:hover { color: #d5ad62; }
+        nav form { margin: 0; }
+        nav button { padding: 9px 13px; border: 1px solid #657487; border-radius: 8px; background: transparent; cursor: pointer; }
+        main { width: min(1220px, calc(100% - 36px)); margin: 42px auto 70px; }
+        .heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 26px; }
+        .eyebrow { color: #a47c45; font-size: 12px; font-weight: bold; letter-spacing: 1px; }
+        h1 { margin: 8px 0; font-size: clamp(25px, 4vw, 34px); }
+        .heading p { margin: 0; color: #77808c; }
+        .button { display: inline-flex; align-items: center; justify-content: center; padding: 12px 18px; border-radius: 9px; background: #a47c45; color: #fff; font-weight: bold; text-decoration: none; transition: .2s; }
+        .button:hover { background: #806037; transform: translateY(-1px); }
+        .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 24px; }
+        .stat { padding: 20px 22px; border: 1px solid #e8ebee; border-radius: 14px; background: #fff; box-shadow: 0 5px 16px #132a4008; }
+        .stat span { color: #788493; font-size: 13px; }
+        .stat strong { display: block; margin-top: 8px; font-size: 27px; }
+        .panel { overflow: hidden; border: 1px solid #e8ebee; border-radius: 15px; background: #fff; box-shadow: 0 8px 24px #132a4009; }
+        .panel-head { display: flex; justify-content: space-between; align-items: center; padding: 20px 22px; border-bottom: 1px solid #edf0f2; }
+        .panel-head h2 { margin: 0; font-size: 17px; }
+        .count { color: #77808c; font-size: 13px; }
+        .messages { margin: 0 0 18px; padding: 13px 17px; border: 1px solid #bfdfcc; border-radius: 9px; background: #edf8f1; color: #24633b; }
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; text-align: right; }
+        th, td { padding: 15px 20px; border-bottom: 1px solid #edf0f2; white-space: nowrap; }
+        th { background: #f9fafb; color: #788493; font-size: 12px; font-weight: bold; }
+        td { font-size: 14px; }
+        tr:last-child td { border-bottom: 0; }
+        .product-cell { display: flex; align-items: center; gap: 12px; }
+        .thumb { width: 48px; height: 48px; flex: 0 0 auto; border-radius: 9px; background: #f0f2f4; object-fit: cover; }
+        .product-name { font-weight: bold; }
+        .product-category { margin-top: 5px; color: #84909d; font-size: 12px; }
+        .price { color: #8a6537; font-weight: bold; }
+        .badge { display: inline-block; padding: 6px 10px; border-radius: 999px; background: #eaf5ee; color: #267043; font-size: 12px; }
+        .badge.off { background: #f1f2f3; color: #6d7782; }
+        .actions { display: flex; align-items: center; gap: 10px; }
+        .edit { color: #315d84; font-weight: bold; text-decoration: none; }
+        .delete { padding: 0; border: 0; background: none; color: #b43a43; font: bold 13px Tahoma, Arial, sans-serif; cursor: pointer; }
+        .empty { padding: 55px 20px; color: #77808c; text-align: center; }
+        .empty strong { display: block; margin-bottom: 8px; color: #263445; font-size: 18px; }
+        @media (max-width: 650px) {
+            header { flex-direction: column; padding: 18px; }
+            nav { justify-content: center; gap: 12px; }
+            main { margin-top: 28px; }
+            .heading { align-items: stretch; flex-direction: column; }
+            .heading .button { width: 100%; }
+            .stats { gap: 10px; }
+            .stat { padding: 15px; }
+            .stat strong { font-size: 23px; }
+            th, td { padding: 13px 14px; }
+        }
+    </style>
+    <link rel="stylesheet" href="{% static 'products/site-background.css' %}">
+</head>
+<body>
+    <header>
+        <a class="brand" href="{% url 'home' %}" style="color:inherit;text-decoration:none">EL SAYAD<span>FASHION</span></a>
+        <nav>
+            <a href="{% url 'home' %}">المتجر</a>
+            <a href="{% url 'product_list' %}">عرض المنتجات</a>
+            <a href="{% url 'manage_orders' %}">طلبات التجار</a>
+            <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">تسجيل الخروج</button></form>
+        </nav>
+    </header>
+    <main>
+        <div class="heading">
+            <div>
+                <span class="eyebrow">مساحة إدارة المتجر</span>
+                <h1>إدارة المنتجات</h1>
+                <p>أضف المنتجات وحدّث تفاصيلها وحالة توفرها.</p>
+            </div>
+            <a class="button" href="{% url 'add_product' %}">＋ إضافة منتج جديد</a>
+        </div>
+        {% if messages %}
+            {% for message in messages %}<div class="messages">{{ message }}</div>{% endfor %}
+        {% endif %}
+        <section class="stats">
+            <div class="stat"><span>إجمالي المنتجات</span><strong>{{ product_count }}</strong></div>
+            <div class="stat"><span>منتجات متاحة للبيع</span><strong>{{ available_count }}</strong></div>
+        </section>
+        <section class="panel">
+            <div class="panel-head"><h2>قائمة المنتجات</h2><span class="count">{{ product_count }} منتج</span></div>
+            {% if products %}
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>المنتج</th><th>القسم</th><th>سعر الجملة</th><th>الحالة</th><th>الإجراءات</th></tr></thead>
+                        <tbody>
+                            {% for product in products %}
+                                <tr>
+                                    <td>
+                                        <div class="product-cell">
+                                            {% if product.image %}<img class="thumb" src="{{ product.image.url }}" alt="">{% else %}<div class="thumb"></div>{% endif %}
+                                            <div><div class="product-name">{{ product.name }}</div><div class="product-category">{{ product.get_category_display }}</div></div>
+                                        </div>
+                                    </td>
+                                    <td>{{ product.get_gender_display }}</td>
+                                    <td class="price">{{ product.price }} جنيه</td>
+                                    <td>{% if product.available %}<span class="badge">متاح</span>{% else %}<span class="badge off">غير متاح</span>{% endif %}</td>
+                                    <td>
+                                        <div class="actions">
+                                            <a class="edit" href="{% url 'edit_product' product.id %}">تعديل</a>
+                                            <form method="post" action="{% url 'delete_product' product.id %}" onsubmit="return confirm('هل تريد حذف هذا المنتج؟');">
+                                                {% csrf_token %}<button class="delete" type="submit">حذف</button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="empty"><strong>لا توجد منتجات بعد</strong>ابدأ بإضافة أول منتج إلى متجرك.<p><a class="button" href="{% url 'add_product' %}">إضافة أول منتج</a></p></div>
+            {% endif %}
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>سلة التسوق | EL SAYAD FASHION</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; background: #f5f6f7; color: #263445; font-family: Tahoma, Arial, sans-serif; }
+        header { padding: 22px 5%; background: #14263b; color: #fff; border-bottom: 3px solid #c6a15b; }
+        header a { color: inherit; text-decoration: none; font: bold 22px Georgia, serif; letter-spacing: 3px; }
+        main { width: min(1050px, calc(100% - 32px)); margin: 38px auto 70px; }
+        .heading { margin-bottom: 24px; }
+        .eyebrow { color: #a47c45; font-size: 12px; font-weight: bold; }
+        h1 { margin: 8px 0; font-size: 30px; }
+        .subtitle { margin: 0; color: #788493; }
+        .messages { margin: 0 0 15px; padding: 13px 16px; border-radius: 9px; background: #edf8f1; color: #24633b; }
+        .messages.error { background: #fff0f0; color: #a62f38; }
+        .layout { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 20px; align-items: start; }
+        .items, .summary, .empty { border: 1px solid #e8ebee; border-radius: 14px; background: #fff; box-shadow: 0 8px 24px #132a4008; }
+        .items { overflow: hidden; }
+        .item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px; padding: 22px; border-bottom: 1px solid #edf0f2; }
+        .item:last-child { border-bottom: 0; }
+        .item h2 { margin: 0 0 8px; font-size: 18px; }
+        .details { color: #77808c; font-size: 13px; line-height: 2; }
+        .unit-price { margin-top: 8px; color: #8a6537; font-weight: bold; }
+        .controls { display: flex; flex-direction: column; align-items: end; gap: 10px; }
+        .quantity { display: flex; align-items: center; gap: 7px; }
+        .quantity input { width: 70px; padding: 9px; border: 1px solid #dfe3e8; border-radius: 7px; font: inherit; }
+        button, .button { border: 0; border-radius: 8px; padding: 10px 14px; font: bold 13px Tahoma, Arial, sans-serif; cursor: pointer; }
+        .update { background: #edf0f2; color: #263445; }
+        .remove { padding: 6px 0; background: none; color: #b43a43; }
+        .line-total { color: #263445; font-weight: bold; }
+        .summary { padding: 22px; position: sticky; top: 20px; }
+        .summary h2 { margin: 0 0 18px; font-size: 18px; }
+        .summary-row { display: flex; justify-content: space-between; gap: 10px; margin: 12px 0; color: #687584; font-size: 14px; }
+        .summary-row.total { padding-top: 14px; border-top: 1px solid #edf0f2; color: #263445; font-weight: bold; font-size: 17px; }
+        .checkout { display: block; margin-top: 18px; background: #a47c45; color: #fff; text-align: center; text-decoration: none; }
+        .checkout:hover { background: #896438; }
+        .continue { display: block; margin-top: 14px; color: #687584; text-align: center; text-decoration: none; font-size: 13px; }
+        .empty { padding: 55px 20px; text-align: center; }
+        .empty h2 { margin: 0 0 10px; }
+        .empty p { margin: 0 0 22px; color: #788493; }
+        .empty .button { display: inline-block; background: #14263b; color: #fff; text-decoration: none; }
+        @media(max-width: 760px) {
+            main { margin-top: 26px; }
+            .layout { grid-template-columns: 1fr; }
+            .summary { position: static; }
+        }
+        @media(max-width: 500px) {
+            .item { grid-template-columns: 1fr; gap: 12px; padding: 17px; }
+            .controls { align-items: start; }
+            h1 { font-size: 25px; }
+        }
+    </style>
+    <link rel="stylesheet" href="{% static 'products/site-background.css' %}">
+</head>
+<body>
+    <header><a href="{% url 'home' %}">EL SAYAD · FASHION</a></header>
+    <main>
+        <div class="heading">
+            <span class="eyebrow">اختياراتك</span>
+            <h1>سلة التسوق</h1>
+            <p class="subtitle">راجع المنتجات والمقاسات قبل إتمام الطلب.</p>
+        </div>
+        {% if messages %}
+            {% for message in messages %}
+                <div class="messages{% if message.tags == 'error' %} error{% endif %}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+        {% if items %}
+            <div class="layout">
+                <section class="items">
+                    {% for item in items %}
+                        <article class="item">
+                            <div>
+                                <h2>{{ item.product.name }}</h2>
+                                <div class="details">
+                                    العمر: {{ item.age }} سنة
+                                    · اللون: {{ item.color }}
+                                    · المقاس: {{ item.size }}
+                                </div>
+                                <div class="unit-price">{{ item.product.price }} جنيه للقطعة</div>
+                            </div>
+                            <div class="controls">
+                                <form class="quantity" method="post" action="{% url 'update_cart_item' item.key %}">
+                                    {% csrf_token %}
+                                    <label for="quantity-{{ forloop.counter }}">الكمية</label>
+                                    <input id="quantity-{{ forloop.counter }}" type="number" name="quantity" min="1" max="99" value="{{ item.quantity }}" required>
+                                    <button class="update" type="submit">تحديث</button>
+                                </form>
+                                <span class="line-total">{{ item.total }} جنيه</span>
+                                <form method="post" action="{% url 'update_cart_item' item.key %}">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="action" value="remove">
+                                    <button class="remove" type="submit">حذف من السلة</button>
+                                </form>
+                            </div>
+                        </article>
+                    {% endfor %}
+                </section>
+                <aside class="summary">
+                    <h2>ملخص الطلب</h2>
+                    <div class="summary-row"><span>عدد القطع</span><strong>{{ item_count }}</strong></div>
+                    <div class="summary-row total"><span>الإجمالي</span><strong>{{ total }} جنيه</strong></div>
+                    <a class="button checkout" href="{% url 'checkout_cart' %}">متابعة لإتمام الطلب</a>
+                    <a class="continue" href="{% url 'product_list' %}">متابعة التسوق</a>
+                </aside>
+            </div>
+        {% else %}
+            <section class="empty">
+                <h2>سلتك فارغة حاليًا</h2>
+                <p>أضف المنتجات التي أعجبتك، واختر المقاس واللون المناسبين.</p>
+                <a class="button" href="{% url 'product_list' %}">تصفح المنتجات</a>
+            </section>
+        {% endif %}
+    </main>
+</body>
+</html>

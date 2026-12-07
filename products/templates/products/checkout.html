@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>إتمام الطلب | EL SAYAD FASHION</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; background: #f5f6f7; color: #263445; font-family: Tahoma, Arial, sans-serif; }
+        header { padding: 22px 5%; background: #14263b; color: #fff; border-bottom: 3px solid #c6a15b; }
+        header a { color: inherit; text-decoration: none; font: bold 22px Georgia, serif; letter-spacing: 3px; }
+        main { width: min(900px, calc(100% - 32px)); margin: 38px auto 70px; }
+        h1 { margin: 8px 0 22px; font-size: 29px; }
+        .eyebrow { color: #a47c45; font-size: 12px; font-weight: bold; }
+        .layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 20px; align-items: start; }
+        .panel { padding: 25px; border: 1px solid #e8ebee; border-radius: 14px; background: #fff; box-shadow: 0 8px 24px #132a4008; }
+        .panel h2 { margin: 0 0 18px; font-size: 18px; }
+        .field { margin-bottom: 17px; }
+        label { display: block; margin-bottom: 8px; font-size: 13px; font-weight: bold; }
+        .form-control { width: 100%; padding: 12px; border: 1px solid #dfe3e8; border-radius: 8px; font: inherit; }
+        textarea.form-control { resize: vertical; }
+        .form-control:focus { outline: none; border-color: #b48b50; box-shadow: 0 0 0 3px #d5ad6226; }
+        .errors { margin-bottom: 16px; padding: 12px; border-radius: 8px; background: #fff0f0; color: #a62f38; }
+        .order-line { padding: 13px 0; border-bottom: 1px solid #edf0f2; font-size: 13px; line-height: 1.8; }
+        .order-line:last-of-type { border-bottom: 0; }
+        .order-line strong { display: block; font-size: 14px; }
+        .total { display: flex; justify-content: space-between; margin-top: 14px; padding-top: 14px; border-top: 1px solid #edf0f2; font-weight: bold; }
+        .submit { width: 100%; padding: 14px; border: 0; border-radius: 8px; background: #a47c45; color: #fff; font: bold 15px Tahoma, Arial, sans-serif; cursor: pointer; }
+        .submit:hover { background: #896438; }
+        .back { display: block; margin-top: 16px; color: #687584; text-align: center; text-decoration: none; font-size: 13px; }
+        @media(max-width: 720px) { .layout { grid-template-columns: 1fr; } }
+    </style>
+    <link rel="stylesheet" href="{% static 'products/site-background.css' %}">
+</head>
+<body>
+    <header><a href="{% url 'home' %}">EL SAYAD · FASHION</a></header>
+    <main>
+        <span class="eyebrow">خطوة أخيرة</span>
+        <h1>إتمام الطلب</h1>
+        <div class="layout">
+            <section class="panel">
+                <h2>بيانات التوصيل</h2>
+                <form method="post">
+                    {% csrf_token %}
+                    {% if form.errors %}<div class="errors">{{ form.errors }}</div>{% endif %}
+                    {% for field in form %}
+                        <div class="field">
+                            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                            {{ field }}
+                            {{ field.errors }}
+                        </div>
+                    {% endfor %}
+                    <button class="submit" type="submit">تأكيد الطلب</button>
+                </form>
+                <a class="back" href="{% url 'cart' %}">العودة إلى السلة</a>
+            </section>
+            <aside class="panel">
+                <h2>منتجات الطلب</h2>
+                {% for item in items %}
+                    <div class="order-line">
+                        <strong>{{ item.product.name }} × {{ item.quantity }}</strong>
+                        العمر {{ item.age }} سنة · {{ item.color }} · مقاس {{ item.size }}
+                        <div>{{ item.total }} جنيه</div>
+                    </div>
+                {% endfor %}
+                <div class="total"><span>الإجمالي</span><span>{{ total }} جنيه</span></div>
+            </aside>
+        </div>
+    </main>
+</body>
+</html>

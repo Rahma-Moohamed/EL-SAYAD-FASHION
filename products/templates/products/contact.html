@@ -1,0 +1,341 @@
+
+<!DOCTYPE html>
+{% load static %}
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>تواصل معنا | EL SAYAD FASHION</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Tahoma, Arial;
+            background: #f7f7f5;
+            color: #263445;
+        }
+
+        header {
+            background: #14263b;
+            color: white;
+            padding: 22px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            border-bottom: 3px solid #c6a15b;
+        }
+
+        .logo {
+            text-align: center;
+        }
+
+        .logo h1 {
+            margin: 0;
+            font-size: 29px;
+            letter-spacing: 3px;
+        }
+
+        .logo span {
+            color: #d5ad62;
+            letter-spacing: 5px;
+        }
+
+        nav {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #d5ad62;
+        }
+
+        .page-title {
+            text-align: center;
+            padding: 55px 15px 25px;
+        }
+
+        .page-title h2 {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .page-title p {
+            color: #777;
+            line-height: 1.8;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 20px auto 60px;
+            padding: 15px;
+        }
+
+        .contact-box {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px #0000000b;
+            border: 1px solid #eee9df;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 22px 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .contact-item:last-child {
+            border-bottom: none;
+        }
+
+        .contact-icon {
+            width: 55px;
+            height: 55px;
+            min-width: 55px;
+            border-radius: 12px;
+            background: #f5f0e6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 26px;
+        }
+
+        .contact-info h3 {
+            margin: 0 0 8px;
+            font-size: 18px;
+        }
+
+        .contact-info p {
+            margin: 0;
+            color: #888;
+            font-size: 14px;
+        }
+
+        .contact-info a {
+            display: inline-block;
+            margin-top: 9px;
+            color: #a47c45;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .note {
+            text-align: center;
+            background: #f5f0e6;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 25px;
+            line-height: 2;
+            color: #666;
+        }
+
+        .back {
+            display: block;
+            width: fit-content;
+            margin: 30px auto 0;
+            background: #14263b;
+            color: white;
+            padding: 13px 30px;
+            border-radius: 7px;
+            text-decoration: none;
+        }
+
+        .back:hover {
+            background: #a47c45;
+        }
+
+        footer {
+            background: #14263b;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            border-top: 3px solid #c6a15b;
+            line-height: 2;
+        }
+
+        footer span {
+            color: #d5ad62;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                justify-content: center;
+                gap: 18px;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .contact-box {
+                padding: 18px;
+            }
+
+            .contact-item {
+                gap: 12px;
+            }
+        }
+    
+        body { background: linear-gradient(90deg, rgba(13,30,49,.82), rgba(13,30,49,.48)), url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1600") center/cover fixed; }
+        .contact-box { box-shadow: 0 15px 45px rgba(0,0,0,.20); }
+
+    </style>
+    <link rel="stylesheet" href="{% static 'products/site-background.css' %}">
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        <h1>EL SAYAD</h1>
+        <span>FASHION</span>
+    </div>
+
+    <nav>
+        <a href="{% url 'home' %}">الرئيسية</a>
+        <a href="{% url 'boys' %}">الأولادي</a>
+        <a href="{% url 'girls' %}">البناتي</a>
+        <a href="{% url 'product_list' %}">جميع المنتجات</a>
+        <a href="{% url 'contact' %}">تواصل معنا</a>
+    </nav>
+
+</header>
+
+<section class="page-title">
+
+    <h2>تواصل معنا</h2>
+
+    <p>
+        يسعدنا استقبال استفساراتكم وطلباتكم
+        <br>
+        نحن دائماً في خدمتكم
+    </p>
+
+</section>
+
+<div class="container">
+
+    <div class="contact-box">
+
+        <div class="contact-item">
+
+            <div class="contact-icon">📱</div>
+
+            <div class="contact-info">
+
+                <h3>رقم التواصل</h3>
+
+                <p>للاستفسار عن المنتجات والطلبات</p>
+
+                <span>010XXXXXXXX</span>
+
+            </div>
+
+        </div>
+
+        <div class="contact-item">
+
+            <div class="contact-icon">💬</div>
+
+            <div class="contact-info">
+
+                <h3>واتساب</h3>
+
+                <p>للتواصل والاستفسار عن الأسعار</p>
+
+                <span>سيتم إضافة رابط الواتساب قريباً</span>
+
+            </div>
+
+        </div>
+
+        <div class="contact-item">
+
+            <div class="contact-icon">📘</div>
+
+            <div class="contact-info">
+
+                <h3>فيسبوك</h3>
+
+                <p>تابعوا أحدث منتجاتنا وعروضنا</p>
+
+                <span>قريباً</span>
+
+            </div>
+
+        </div>
+
+        <div class="contact-item">
+
+            <div class="contact-icon">📸</div>
+
+            <div class="contact-info">
+
+                <h3>إنستجرام</h3>
+
+                <p>شاهدوا أحدث تشكيلاتنا</p>
+
+                <span>قريباً</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="note">
+
+        <strong>EL SAYAD FASHION</strong>
+
+        <br>
+
+        الصياد للأزياء
+
+        <br>
+
+        شكراً لثقتكم بنا ❤️
+
+    </div>
+
+    <a href="{% url 'home' %}" class="back">
+        العودة للرئيسية
+    </a>
+
+</div>
+
+<footer>
+
+    <strong>EL SAYAD FASHION</strong>
+
+    <br>
+
+    الصياد للأزياء © 2026
+
+    <br>
+
+    <span>الأناقة تبدأ من هنا</span>
+
+</footer>
+
+</body>
+</html>
+
+

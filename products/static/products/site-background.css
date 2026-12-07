@@ -1,0 +1,13 @@
+body {
+    background:
+        linear-gradient(rgba(247, 247, 245, 0.28), rgba(247, 247, 245, 0.38)),
+        url("site-background.png") center / cover fixed no-repeat;
+    background-color: #f7f7f5;
+}
+
+@media (max-width: 700px) {
+    body {
+        background-attachment: scroll;
+        background-position: center top;
+    }
+}
