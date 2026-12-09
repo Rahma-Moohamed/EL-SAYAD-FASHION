@@ -95,14 +95,14 @@ WSGI_APPLICATION = 'config.wsgi.application'
 
 # --- Database ---------------------------------------------------------------
 sqlite_name = os.environ.get('DATABASE_PATH')
-if sqlite_name:
-    sqlite_path = Path(sqlite_name)
-elif os.environ.get('VERCEL'):
+if os.environ.get('VERCEL'):
     sqlite_path = Path('/tmp/db.sqlite3')
     bundled_database = BASE_DIR / 'db.sqlite3'
     sqlite_path.parent.mkdir(parents=True, exist_ok=True)
     if not sqlite_path.exists() and bundled_database.exists():
         shutil.copy2(bundled_database, sqlite_path)
+elif sqlite_name:
+    sqlite_path = Path(sqlite_name)
 else:
     sqlite_path = BASE_DIR / 'db.sqlite3'
 

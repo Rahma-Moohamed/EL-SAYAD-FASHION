@@ -23,7 +23,7 @@ EL SAYAD FASHION - نسخة منظمة
 6. قبل النشر، شغّل `py manage.py migrate` ثم `py manage.py import_existing_media_to_database` لنقل الصور الموجودة في مجلد media إلى قاعدة البيانات، ثم انشر ملف `db.sqlite3` المحدّث مع الكود. شغّل collectstatic واضبط خادم الويب لتقديم STATIC_ROOT.
 7. يدعم المشروع SQLite افتراضيًا. على Vercel تُنسخ قاعدة db.sqlite3 إلى /tmp/db.sqlite3، وتبقى كتاباتها مؤقتة وتتغير عند إعادة تشغيل نسخة الخادم أو نشر نسخة جديدة؛ استخدم قاعدة بيانات خارجية متصلة إذا احتجت تخزينًا دائمًا مشتركًا.
 8. ملف .env.example نموذج للإعدادات فقط؛ يجب أن يحقن خادم الإنتاج قيم الإعدادات في بيئة العملية، ولا تضع فيه أسرارًا حقيقية.
-9. جميع أوامر Django وملفات WSGI/ASGI تستخدم config.settings. يمكن ضبط DATABASE_PATH لتغيير مكان ملف SQLite عند الحاجة.
+9. جميع أوامر Django وملفات WSGI/ASGI تستخدم config.settings. يمكن ضبط DATABASE_PATH لتغيير مكان ملف SQLite محليًا؛ على Vercel يستخدم التطبيق نسخة قاعدة البيانات المنشورة في /tmp/db.sqlite3.
 
 إدارة الحسابات والمنتجات:
 1. أنشئ حساب مدير باستخدام: py manage.py createsuperuser
