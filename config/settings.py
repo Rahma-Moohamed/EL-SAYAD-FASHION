@@ -139,6 +139,21 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
+cloudinary_url = os.environ.get('CLOUDINARY_URL', '').strip()
+if cloudinary_url:
+    STORAGES = {
+        'default': {
+            'BACKEND': 'products.storage.CloudinaryMediaStorage',
+        },
+        'staticfiles': {
+            'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage',
+        },
+    }
+elif os.environ.get('VERCEL'):
+    raise ImproperlyConfigured(
+        'CLOUDINARY_URL must be configured on Vercel to store uploaded media.'
+    )
+
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 LOGIN_REDIRECT_URL = 'home'
 

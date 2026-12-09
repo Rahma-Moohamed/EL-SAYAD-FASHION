@@ -1,11 +1,17 @@
-from io import BytesIO
+from io import BytesIO, StringIO
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 from zoneinfo import ZoneInfo
 
+import cloudinary.exceptions
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Permission
+from django.core.files.base import ContentFile
+from django.core.management import call_command
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.db import IntegrityError, transaction
-from django.test import Client, TestCase
+from django.test import Client, SimpleTestCase, TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
 from PIL import Image
@@ -19,6 +25,66 @@ from .models import (
     PurchaseOrder,
     StockVariant,
 )
+from .storage import CloudinaryMediaStorage
+
+
+class CloudinaryMediaStorageTests(SimpleTestCase):
+    @patch('products.storage.cloudinary.uploader.upload')
+    def test_save_uses_unique_cloudinary_image_id(self, upload):
+        upload.return_value = {
+            'public_id': 'products/asset-id',
+            'format': 'webp',
+        }
+        storage = CloudinaryMediaStorage()
+
+        name = storage.save('products/coat.png', ContentFile(b'image data'))
+
+        self.assertEqual(name, 'products/asset-id.webp')
+        upload.assert_called_once()
+        self.assertTrue(upload.call_args.kwargs['public_id'].startswith('products/'))
+        self.assertEqual(upload.call_args.kwargs['resource_type'], 'image')
+        self.assertFalse(upload.call_args.kwargs['overwrite'])
+
+    @patch('products.storage.cloudinary.CloudinaryImage')
+    def test_url_builds_secure_cloudinary_delivery_url(self, cloudinary_image):
+        cloudinary_image.return_value.build_url.return_value = (
+            'https://res.cloudinary.com/example/image/upload/products/coat'
+        )
+
+        url = CloudinaryMediaStorage().url('products/coat.jpg')
+
+        self.assertTrue(url.startswith('https://'))
+        cloudinary_image.assert_called_once_with('products/coat')
+        cloudinary_image.return_value.build_url.assert_called_once_with(secure=True)
+
+
+class ExistingMediaUploadCommandTests(SimpleTestCase):
+    @patch.dict('os.environ', {'CLOUDINARY_URL': 'cloudinary://key:secret@example'})
+    @patch('products.management.commands.upload_existing_media.cloudinary.api.resource')
+    @patch('products.management.commands.upload_existing_media.cloudinary.uploader.upload')
+    def test_upload_existing_media_preserves_relative_public_ids(
+        self,
+        upload,
+        resource,
+    ):
+        with TemporaryDirectory() as media_root:
+            image_path = Path(media_root) / 'products' / 'coat.jpg'
+            image_path.parent.mkdir()
+            image_path.write_bytes(b'image data')
+            with override_settings(MEDIA_ROOT=media_root):
+                resource.side_effect = [
+                    cloudinary.exceptions.NotFound('missing')
+                ]
+
+                output = StringIO()
+                call_command('upload_existing_media', stdout=output)
+
+        upload.assert_called_once()
+        self.assertEqual(
+            upload.call_args.kwargs['public_id'],
+            'products/coat',
+        )
+        self.assertIn('Uploaded 1 file(s)', output.getvalue())
 
 
 class AccountAndProductManagementTests(TestCase):
