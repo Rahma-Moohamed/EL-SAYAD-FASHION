@@ -82,6 +82,34 @@ class ExistingMediaImportCommandTests(TestCase):
         self.assertEqual(StoredMedia.objects.get(pk='products/coat.jpg').content, b'image data')
         self.assertIn('Imported 1 file(s)', output.getvalue())
 
+    def test_import_normalizes_non_ascii_names_and_updates_product_references(self):
+        image_name = 'products/جينز_بناتي.jpg'
+        product = Product.objects.create(
+            name='Arabic filename jeans',
+            category='JEANS',
+            gender='GIRLS',
+            price='100.00',
+            sizes='4,6',
+            colors='Blue',
+            image=image_name,
+        )
+        StoredMedia.objects.create(
+            name=image_name,
+            content=b'image data',
+            content_type='image/jpeg',
+        )
+
+        with TemporaryDirectory() as media_root:
+            with override_settings(MEDIA_ROOT=media_root):
+                output = StringIO()
+                call_command('import_existing_media_to_database', stdout=output)
+
+        product.refresh_from_db()
+        self.assertTrue(product.image.name.isascii())
+        self.assertTrue(StoredMedia.objects.filter(pk=product.image.name).exists())
+        self.assertFalse(StoredMedia.objects.filter(pk=image_name).exists())
+        self.assertIn('renamed 1 non-ASCII media key(s)', output.getvalue())
+
 
 class AccountAndProductManagementTests(TestCase):
     def setUp(self):
