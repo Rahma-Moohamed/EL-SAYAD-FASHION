@@ -247,6 +247,16 @@ class Product(models.Model):
         ]
 
 
+class StoredMedia(models.Model):
+    name = models.CharField(max_length=100, primary_key=True)
+    content = models.BinaryField()
+    content_type = models.CharField(max_length=100, default='application/octet-stream')
+
+    class Meta:
+        verbose_name = 'ملف صورة'
+        verbose_name_plural = 'ملفات الصور'
+
+
 class StockVariant(models.Model):
     product = models.ForeignKey(
         Product,

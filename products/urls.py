@@ -3,6 +3,8 @@ from django.contrib.auth.views import LogoutView
 from . import views
 
 urlpatterns = [
+    path('stored-media/<path:name>', views.stored_media, name='stored_media'),
+
     # الصفحة الرئيسية
     path('', views.home, name='home'),
 

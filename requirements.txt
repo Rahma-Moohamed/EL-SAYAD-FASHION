@@ -1,6 +1,5 @@
 asgiref==3.13.0
 attrs==26.1.0
-cloudinary==1.47.0
 Django==6.1.4
 djangorestframework==3.18.3
 djangorestframework_simplejwt==5.5.1

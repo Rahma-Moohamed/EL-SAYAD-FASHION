@@ -1,15 +1,14 @@
+import mimetypes
 import posixpath
 import uuid
 
-import cloudinary
-import cloudinary.api
-import cloudinary.exceptions
-import cloudinary.uploader
 from django.core.exceptions import SuspiciousFileOperation
+from django.core.files.base import ContentFile
 from django.core.files.storage import Storage
+from django.urls import reverse
 
 
-class CloudinaryMediaStorage(Storage):
+class DatabaseMediaStorage(Storage):
     def get_available_name(self, name, max_length=None):
         directory, filename = posixpath.split(name)
         extension = posixpath.splitext(filename)[1]
@@ -21,43 +20,52 @@ class CloudinaryMediaStorage(Storage):
         )
         if available_length < 32:
             raise SuspiciousFileOperation(
-                f'The filename {name!r} is too long for Cloudinary storage.'
+                f'The filename {name!r} is too long for database media storage.'
             )
 
         filename = f'{uuid.uuid4().hex[:available_length]}{extension}'
         return posixpath.join(directory, filename) if directory else filename
 
+    def _media_model(self):
+        from .models import StoredMedia
+
+        return StoredMedia
+
     def _save(self, name, content):
         if hasattr(content, 'seek'):
             content.seek(0)
+        if hasattr(content, 'chunks'):
+            data = b''.join(content.chunks())
+        else:
+            data = content.read()
 
-        public_id = posixpath.splitext(name)[0]
-        uploaded = cloudinary.uploader.upload(
-            content,
-            public_id=public_id,
-            resource_type='image',
-            overwrite=False,
-            unique_filename=False,
+        content_type = (
+            getattr(content, 'content_type', None)
+            or mimetypes.guess_type(name)[0]
+            or 'application/octet-stream'
         )
-        return f"{uploaded['public_id']}.{uploaded['format']}"
-
-    def _public_id(self, name):
-        return posixpath.splitext(name)[0]
-
-    def url(self, name):
-        return cloudinary.CloudinaryImage(self._public_id(name)).build_url(
-            secure=True,
+        self._media_model().objects.update_or_create(
+            name=name,
+            defaults={
+                'content': data,
+                'content_type': content_type,
+            },
         )
+        return name
+
+    def _open(self, name, mode='rb'):
+        media_model = self._media_model()
+        try:
+            media = media_model.objects.get(pk=name)
+        except media_model.DoesNotExist:
+            raise FileNotFoundError(name) from None
+        return ContentFile(bytes(media.content), name=name)
 
     def exists(self, name):
-        try:
-            cloudinary.api.resource(self._public_id(name), resource_type='image')
-        except cloudinary.exceptions.NotFound:
-            return False
-        return True
+        return self._media_model().objects.filter(pk=name).exists()
 
     def delete(self, name):
-        cloudinary.uploader.destroy(
-            self._public_id(name),
-            resource_type='image',
-        )
+        self._media_model().objects.filter(pk=name).delete()
+
+    def url(self, name):
+        return reverse('stored_media', kwargs={'name': name})

@@ -1,6 +1,5 @@
 import os
 import shutil
-import warnings
 from datetime import timedelta
 from pathlib import Path
 from django.core.exceptions import ImproperlyConfigured
@@ -140,23 +139,14 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
-cloudinary_url = os.environ.get('CLOUDINARY_URL', '').strip()
-if cloudinary_url:
-    STORAGES = {
-        'default': {
-            'BACKEND': 'products.storage.CloudinaryMediaStorage',
-        },
-        'staticfiles': {
-            'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage',
-        },
-    }
-elif os.environ.get('VERCEL'):
-    warnings.warn(
-        'CLOUDINARY_URL is unset; media uploads on Vercel use local storage and '
-        'will not persist across deployments.',
-        RuntimeWarning,
-        stacklevel=2,
-    )
+STORAGES = {
+    'default': {
+        'BACKEND': 'products.storage.DatabaseMediaStorage',
+    },
+    'staticfiles': {
+        'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage',
+    },
+}
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 LOGIN_REDIRECT_URL = 'home'

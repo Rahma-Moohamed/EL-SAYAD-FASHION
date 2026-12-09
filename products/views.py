@@ -13,7 +13,12 @@ from django.core.exceptions import PermissionDenied
 from django.db import transaction
 from django.db.models import Count, Q, Sum
 from django.db.models.deletion import ProtectedError
-from django.http import HttpResponseBadRequest, HttpResponseForbidden, StreamingHttpResponse
+from django.http import (
+    HttpResponse,
+    HttpResponseBadRequest,
+    HttpResponseForbidden,
+    StreamingHttpResponse,
+)
 from django.shortcuts import redirect, render, get_object_or_404
 from django.utils import timezone
 from django.views.decorators.http import require_GET, require_http_methods, require_POST
@@ -25,6 +30,7 @@ from .models import (
     PurchaseOrder,
     Order,
     StockVariant,
+    StoredMedia,
     CATEGORY_CHOICES,
 )
 from .forms import (
@@ -66,6 +72,15 @@ def _csv_download(filename, rows):
 
     response = StreamingHttpResponse(stream(), content_type='text/csv; charset=utf-8')
     response['Content-Disposition'] = f'attachment; filename="{filename}"'
+    return response
+
+
+@require_GET
+def stored_media(request, name):
+    media = get_object_or_404(StoredMedia, pk=name)
+    response = HttpResponse(bytes(media.content), content_type=media.content_type)
+    response['Cache-Control'] = 'public, max-age=86400'
+    response['X-Content-Type-Options'] = 'nosniff'
     return response
 
 
