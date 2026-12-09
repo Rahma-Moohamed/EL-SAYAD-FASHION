@@ -8,8 +8,8 @@
     <style>
         * { box-sizing: border-box; }
         body { margin: 0; background: #f5f6f7; color: #263445; font-family: Tahoma, Arial, sans-serif; }
-        header { padding: 22px 5%; background: #14263b; color: #fff; border-bottom: 3px solid #c6a15b; }
-        header a { color: inherit; text-decoration: none; font: bold 22px Georgia, serif; letter-spacing: 3px; }
+        header { display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; padding: 22px 5%; background: #14263b; color: #fff; border-bottom: 3px solid #c6a15b; }
+        .brand { color: inherit; text-decoration: none; font: bold 22px Georgia, serif; letter-spacing: 3px; }
         main { width: min(900px, calc(100% - 32px)); margin: 38px auto 70px; }
         h1 { margin: 8px 0 22px; font-size: 29px; }
         .eyebrow { color: #a47c45; font-size: 12px; font-weight: bold; }
@@ -22,36 +22,60 @@
         textarea.form-control { resize: vertical; }
         .form-control:focus { outline: none; border-color: #b48b50; box-shadow: 0 0 0 3px #d5ad6226; }
         .errors { margin-bottom: 16px; padding: 12px; border-radius: 8px; background: #fff0f0; color: #a62f38; }
-        .order-line { padding: 13px 0; border-bottom: 1px solid #edf0f2; font-size: 13px; line-height: 1.8; }
+        .order-line { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: center; gap: 12px; padding: 13px 0; border-bottom: 1px solid #edf0f2; font-size: 13px; line-height: 1.8; }
+        .order-line img, .no-image { width: 64px; height: 72px; border-radius: 7px; background: #f5f6f7; object-fit: contain; }
+        .no-image { display: grid; place-items: center; color: #687584; font-size: 10px; text-align: center; }
         .order-line:last-of-type { border-bottom: 0; }
         .order-line strong { display: block; font-size: 14px; }
         .total { display: flex; justify-content: space-between; margin-top: 14px; padding-top: 14px; border-top: 1px solid #edf0f2; font-weight: bold; }
+        .shipping-note { margin-top: 12px; color: #687584; font-size: 13px; line-height: 1.7; }
         .submit { width: 100%; padding: 14px; border: 0; border-radius: 8px; background: #a47c45; color: #fff; font: bold 15px Tahoma, Arial, sans-serif; cursor: pointer; }
         .submit:hover { background: #896438; }
         .back { display: block; margin-top: 16px; color: #687584; text-align: center; text-decoration: none; font-size: 13px; }
-        @media(max-width: 720px) { .layout { grid-template-columns: 1fr; } }
+        @media(max-width: 720px) { header { justify-content: center; } .layout { grid-template-columns: 1fr; } }
     </style>
     <link rel="stylesheet" href="{% static 'products/site-background.css' %}">
+    <link rel="stylesheet" href="{% static 'products/storefront.css' %}">
 </head>
 <body>
-    <header><a href="{% url 'home' %}">EL SAYAD · FASHION</a></header>
-    <main>
+    <a class="skip-link" href="#main-content">تخطي إلى المحتوى</a>
+    <header>
+        <a class="brand" href="{% url 'home' %}">EL SAYAD · FASHION</a>
+        {% include 'products/storefront_navigation.html' %}
+    </header>
+    <main id="main-content">
         <span class="eyebrow">خطوة أخيرة</span>
         <h1>إتمام الطلب</h1>
         <div class="layout">
             <section class="panel">
-                <h2>بيانات التوصيل</h2>
-                <form method="post">
+                <h2>بيانات التوصيل والدفع</h2>
+                <p class="shipping-note">الدفع نقدًا عند الاستلام. سيتم تأكيد تكلفة الشحن عند مراجعة الطلب.</p>
+                <form method="post" data-loading-form>
                     {% csrf_token %}
-                    {% if form.errors %}<div class="errors">{{ form.errors }}</div>{% endif %}
+                    {% if form.errors %}
+                        <div class="errors" role="alert" aria-live="assertive">
+                            <strong>يرجى تصحيح بيانات التوصيل:</strong>
+                            <ul>
+                                {% for field in form %}
+                                    {% for error in field.errors %}
+                                        <li><a href="#{{ field.id_for_label }}">{{ field.label }}: {{ error }}</a></li>
+                                    {% endfor %}
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    {% endif %}
                     {% for field in form %}
-                        <div class="field">
+                        <div class="field{% if field.errors %} has-error{% endif %}">
                             <label for="{{ field.id_for_label }}">{{ field.label }}</label>
                             {{ field }}
-                            {{ field.errors }}
+                            {% if field.errors %}
+                                <ul class="field-errors" id="{{ field.auto_id }}_error" aria-live="polite">
+                                    {% for error in field.errors %}<li>{{ error }}</li>{% endfor %}
+                                </ul>
+                            {% endif %}
                         </div>
                     {% endfor %}
-                    <button class="submit" type="submit">تأكيد الطلب</button>
+                    <button class="submit" type="submit" data-loading-text="جارٍ تأكيد الطلب...">تأكيد الطلب</button>
                 </form>
                 <a class="back" href="{% url 'cart' %}">العودة إلى السلة</a>
             </section>
@@ -59,14 +83,23 @@
                 <h2>منتجات الطلب</h2>
                 {% for item in items %}
                     <div class="order-line">
-                        <strong>{{ item.product.name }} × {{ item.quantity }}</strong>
-                        العمر {{ item.age }} سنة · {{ item.color }} · مقاس {{ item.size }}
-                        <div>{{ item.total }} جنيه</div>
+                        {% if item.product.image %}
+                            <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" loading="lazy" decoding="async">
+                        {% else %}
+                            <div class="no-image" role="img" aria-label="لا توجد صورة للمنتج">لا توجد صورة</div>
+                        {% endif %}
+                        <div>
+                            <strong>{{ item.product.name }} × {{ item.quantity }}</strong>
+                            <div>العمر {{ item.age }} سنة · {{ item.color }} · مقاس {{ item.size }}</div>
+                            <div>{{ item.total }} جنيه</div>
+                        </div>
                     </div>
                 {% endfor %}
-                <div class="total"><span>الإجمالي</span><span>{{ total }} جنيه</span></div>
+                <div class="total"><span>إجمالي المنتجات</span><span>{{ total }} جنيه</span></div>
+                <p class="shipping-note">تكلفة الشحن غير محسوبة بعد وسيتم تأكيدها قبل الشحن.</p>
             </aside>
         </div>
     </main>
+    <script defer src="{% static 'products/storefront.js' %}"></script>
 </body>
 </html>

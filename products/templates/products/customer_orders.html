@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>طلباتي | EL SAYAD FASHION</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; background: #f5f6f7; color: #263445; font-family: Tahoma, Arial, sans-serif; }
+        header { display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; padding: 22px 5%; background: #14263b; color: #fff; border-bottom: 3px solid #c6a15b; }
+        .brand { color: inherit; text-decoration: none; font: bold 22px Georgia, serif; letter-spacing: 3px; }
+        main { width: min(950px, calc(100% - 32px)); margin: 38px auto 70px; }
+        h1 { margin: 0 0 8px; }
+        .intro, .muted { color: #788493; }
+        .orders { display: grid; gap: 14px; margin-top: 25px; }
+        .order, .empty { padding: 22px; border: 1px solid #e8ebee; border-radius: 14px; background: #fff; }
+        .order-head { display: flex; justify-content: space-between; align-items: start; gap: 14px; margin-bottom: 12px; }
+        .order-head h2 { margin: 0; font-size: 17px; }
+        .statuses { display: flex; gap: 8px; flex-wrap: wrap; }
+        .status { display: inline-block; padding: 5px 9px; border-radius: 999px; background: #f5f0e6; color: #76552d; font-size: 12px; font-weight: bold; }
+        .details { line-height: 1.9; }
+        .tracking { margin-top: 16px; padding: 14px; border-inline-start: 3px solid #c6a15b; border-radius: 8px; background: #f8f7f3; line-height: 1.8; }
+        .tracking h3 { margin: 0 0 8px; font-size: 15px; }
+        .tracking p { margin: 5px 0; }
+        .tracking code { direction: ltr; unicode-bidi: isolate; display: inline-block; padding: 2px 6px; border-radius: 4px; background: #fff; }
+        .success-message { margin-bottom: 15px; padding: 12px 14px; border-radius: 8px; background: #edf8f1; color: #24633b; }
+        .empty { text-align: center; }
+        .button { display: inline-block; margin-top: 12px; padding: 11px 17px; border-radius: 8px; background: #14263b; color: #fff; text-decoration: none; }
+        .track-button { margin-top: 16px; }
+        @media(max-width: 550px) { .order-head { flex-direction: column; } }
+    </style>
+    <link rel="stylesheet" href="{% static 'products/site-background.css' %}">
+    <link rel="stylesheet" href="{% static 'products/storefront.css' %}">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">تخطي إلى المحتوى</a>
+    <header>
+        <a class="brand" href="{% url 'home' %}">EL SAYAD · FASHION</a>
+        {% include 'products/storefront_navigation.html' %}
+    </header>
+    <main id="main-content">
+        <h1>طلباتي</h1>
+        <p class="intro">تظهر هنا الطلبات التي أُنشئت أثناء تسجيل الدخول إلى حسابك.</p>
+        {% if messages %}
+            {% for message in messages %}<div class="success-message" role="status">{{ message }}</div>{% endfor %}
+        {% endif %}
+        {% if orders %}
+            <section class="orders">
+                {% for order in orders %}
+                    <article class="order" aria-labelledby="order-{{ order.id }}-heading">
+                        <div class="order-head">
+                            <h2 id="order-{{ order.id }}-heading">طلب رقم #{{ order.id }} · {{ order.created_at|date:'Y-m-d H:i' }}</h2>
+                            <div class="statuses" aria-label="حالة الطلب والشحنة">
+                                <span class="status">الطلب: {{ order.get_status_display }}</span>
+                                <span class="status">الشحنة: {{ order.get_shipment_status_display }}</span>
+                            </div>
+                        </div>
+                        <div class="details">
+                            {% for item in order.lines.all %}
+                                <div>
+                                    <strong>{{ item.product.name }}</strong>
+                                    · الكمية: {{ item.quantity }}
+                                    · العمر: {{ item.age }} سنة
+                                    · المقاس: {{ item.size }} · اللون: {{ item.color }}
+                                </div>
+                            {% endfor %}
+                            <div>الدفع: {{ order.get_payment_method_display }} · {{ order.get_payment_status_display }}</div>
+                            <div>التوصيل: {{ order.governorate }} - {{ order.area }} - {{ order.address }}</div>
+                            {% if order.shipping_cost != None %}
+                                <div>تكلفة الشحن: {{ order.shipping_cost }} جنيه</div>
+                            {% else %}
+                                <div>تكلفة الشحن: سيتم تأكيدها عند مراجعة الطلب</div>
+                            {% endif %}
+                            {% if order.shipping_company or order.tracking_number %}
+                                <section class="tracking" aria-labelledby="tracking-{{ order.id }}-title">
+                                    <h3 id="tracking-{{ order.id }}-title">تفاصيل تتبع الشحنة</h3>
+                                    {% if order.shipping_company %}<p><strong>شركة الشحن:</strong> {{ order.shipping_company }}</p>{% endif %}
+                                    {% if order.tracking_number %}
+                                        <p><strong>رقم التتبع:</strong> <code>{{ order.tracking_number }}</code></p>
+                                    {% else %}
+                                        <p>لم يُسجل رقم التتبع بعد.</p>
+                                    {% endif %}
+                                </section>
+                            {% else %}
+                                <section class="tracking" aria-label="تحديث حالة الشحنة">
+                                    <p>سيظهر رقم التتبع بعد تجهيز الشحنة وتسجيل بيانات شركة الشحن.</p>
+                                </section>
+                            {% endif %}
+                        </div>
+                        <a class="button track-button" href="{% url 'order_tracking' order.id %}">تفاصيل الطلب وتتبع الشحنة</a>
+                    </article>
+                {% endfor %}
+            </section>
+        {% else %}
+            <section class="empty">
+                <p>لا توجد طلبات مرتبطة بحسابك حتى الآن.</p>
+                <p class="muted">الطلبات السابقة التي أُنشئت كضيف لا تظهر في سجل الحساب.</p>
+                <a class="button" href="{% url 'product_list' %}">تصفح المنتجات</a>
+            </section>
+        {% endif %}
+    </main>
+</body>
+</html>

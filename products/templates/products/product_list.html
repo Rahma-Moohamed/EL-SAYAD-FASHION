@@ -259,6 +259,16 @@
             margin-bottom: 12px;
         }
 
+        .availability {
+            align-self: flex-start;
+            padding: 5px 9px;
+            border-radius: 999px;
+            background: #edf8f1;
+            color: #24633b;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
         .price {
             color: #a47c45;
             font-size: 19px;
@@ -386,10 +396,12 @@
 
 </style>
     <link rel="stylesheet" href="{% static 'products/site-background.css' %}">
+    <link rel="stylesheet" href="{% static 'products/storefront.css' %}">
 </head>
 
 <body>
 
+    <a class="skip-link" href="#main-content">تخطي إلى المحتوى</a>
     <!-- HEADER -->
 
     <header>
@@ -399,7 +411,7 @@
             <span>FASHION</span>
         </div>
 
-        <nav>
+        <nav aria-label="التنقل الرئيسي">
 
             <a href="{% url 'home' %}">
                 الرئيسية
@@ -423,6 +435,9 @@
                 تواصل معنا
             </a>
             <a href="{% url 'cart' %}">سلة التسوق</a>
+            {% if user.is_authenticated %}
+                <a href="{% url 'my_orders' %}">طلباتي وتتبع الشحنات</a>
+            {% endif %}
             {% if user.is_staff %}
                 <a class="account-link" href="{% url 'manage_products' %}">إدارة المنتجات</a>
             {% endif %}
@@ -432,7 +447,8 @@
                     <button class="account-link" type="submit">تسجيل الخروج</button>
                 </form>
             {% else %}
-                <a class="account-link" href="{% url 'login' %}">دخول العملاء</a>
+                <a class="account-link" href="{% url 'login' %}">تسجيل الدخول</a>
+                <a class="account-link" href="{% url 'register' %}">إنشاء حساب</a>
             {% endif %}
 
         </nav>
@@ -440,6 +456,7 @@
     </header>
 
 
+    <main id="main-content">
     <!-- PAGE BANNER -->
 
     <section class="page-banner">
@@ -473,9 +490,9 @@
                 <label for="search-products">ابحث عن منتج:</label>
                 <input id="search-products" type="search" name="q" value="{{ search_query }}" placeholder="اسم المنتج أو وصفه">
 
-                <label>التصنيف:</label>
+                <label for="filter-category">التصنيف:</label>
 
-                <select name="category">
+                <select id="filter-category" name="category">
 
                     <option value="">
                         جميع التصنيفات
@@ -496,8 +513,8 @@
 
                 </select>
 
-                <label>ترتيب حسب:</label>
-                <select name="sort">
+                <label for="filter-sort">ترتيب حسب:</label>
+                <select id="filter-sort" name="sort">
                     <option value="newest" {% if selected_sort == 'newest' %}selected{% endif %}>الأحدث</option>
                     <option value="price_low" {% if selected_sort == 'price_low' %}selected{% endif %}>السعر: من الأقل للأعلى</option>
                     <option value="price_high" {% if selected_sort == 'price_high' %}selected{% endif %}>السعر: من الأعلى للأقل</option>
@@ -521,7 +538,7 @@
 
         <!-- PRODUCTS HEADING -->
 
-        <div class="products-heading">
+        <div class="products-heading" aria-live="polite">
 
             <h3>منتجاتنا</h3>
 
@@ -534,11 +551,11 @@
 
         <!-- PRODUCTS -->
 
-        <div class="products">
+        <section class="products" aria-label="قائمة المنتجات">
 
             {% for product in products %}
 
-                <div class="card">
+                <article class="card">
 
                     <a class="image-link"
                        href="{% url 'product_detail' product.id %}">
@@ -546,11 +563,13 @@
                         {% if product.image %}
 
                             <img src="{{ product.image.url }}"
-                                 alt="{{ product.name }}">
+                                 alt="{{ product.name }}"
+                                 loading="lazy"
+                                 decoding="async">
 
                         {% else %}
 
-                            <div class="empty">
+                            <div class="empty" role="img" aria-label="لا توجد صورة للمنتج">
                                 لا توجد صورة
                             </div>
 
@@ -569,6 +588,8 @@
                             {{ product.get_category_display }}
                         </p>
 
+                        <span class="availability">متاح للبيع</span>
+
                         <div class="price">
                             {{ product.price }} جنيه
                         </div>
@@ -582,7 +603,7 @@
 
                     </div>
 
-                </div>
+                </article>
 
             {% empty %}
 
@@ -592,18 +613,17 @@
                         لا توجد منتجات حاليًا
                     </h3>
 
-                    <p>
-                        جربوا اختيار تصنيف آخر أو تصفحوا جميع المنتجات.
-                    </p>
+                    <p>جرّب تغيير عبارة البحث أو التصنيف، أو اعرض جميع المنتجات.</p>
 
                 </div>
 
             {% endfor %}
 
-        </div>
+        </section>
 
     </div>
 
+    </main>
 
     <!-- FOOTER -->
 

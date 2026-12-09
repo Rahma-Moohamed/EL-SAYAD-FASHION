@@ -1,0 +1,15 @@
+<nav class="storefront-nav" aria-label="التنقل الرئيسي">
+    <a href="{% url 'home' %}">الرئيسية</a>
+    <a href="{% url 'product_list' %}">المنتجات</a>
+    <a href="{% url 'cart' %}">سلة التسوق</a>
+    {% if user.is_authenticated %}
+        <a href="{% url 'my_orders' %}">طلباتي وتتبع الشحنات</a>
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit">تسجيل الخروج</button>
+        </form>
+    {% else %}
+        <a href="{% url 'login' %}">تسجيل الدخول</a>
+        <a href="{% url 'register' %}">إنشاء حساب</a>
+    {% endif %}
+</nav>

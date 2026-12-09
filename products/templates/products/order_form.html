@@ -131,28 +131,41 @@
             margin-top: 50px;
         }
     
-        body { background: linear-gradient(90deg, rgba(13,30,49,.78), rgba(13,30,49,.42)), url("https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=1600") center/cover fixed; }
+        body { background: linear-gradient(90deg, rgba(13,30,49,.78), rgba(13,30,49,.42)), url("{% static 'products/children-denim-hero.png' %}") center/cover fixed; }
         .container { padding-top: 45px; padding-bottom: 45px; }
         .order-box { box-shadow: 0 15px 45px rgba(0,0,0,.18); }
+        header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 18px; padding: 22px 5%; }
+        header h1 { font-size: 22px; }
+        .brand { color: inherit; text-decoration: none; font-weight: bold; }
+        .product-image { display: block; width: min(100%, 220px); height: 190px; margin: 0 auto 15px; object-fit: contain; }
+        @media(max-width: 700px) { header { justify-content: center; } .order-box { padding: 24px 18px; } }
 
     </style>
     <link rel="stylesheet" href="{% static 'products/site-background.css' %}">
+    <link rel="stylesheet" href="{% static 'products/storefront.css' %}">
 </head>
 
 <body>
 
+<a class="skip-link" href="#main-content">تخطي إلى المحتوى</a>
 <header>
-    <h1>EL SAYAD FASHION</h1>
-    <p>DENIM COLLECTION</p>
+    <a class="brand" href="{% url 'home' %}">EL SAYAD · FASHION</a>
+    {% include 'products/storefront_navigation.html' %}
 </header>
 
-<div class="container">
+<main class="container" id="main-content">
 
     <div class="order-box">
 
         <h2>إتمام طلب المنتج</h2>
+        <p>الدفع نقدًا عند الاستلام. سيتم تأكيد تكلفة الشحن عند مراجعة الطلب.</p>
 
         <div class="product-info">
+            {% if product.image %}
+                <img class="product-image" src="{{ product.image.url }}" alt="{{ product.name }}" decoding="async">
+            {% else %}
+                <div class="product-image" role="img" aria-label="لا توجد صورة متاحة للمنتج">لا توجد صورة</div>
+            {% endif %}
             <div>
                 اسم المنتج:
                 <strong>{{ product.name }}</strong>
@@ -179,19 +192,36 @@
             </div>
         </div>
 
-        <form method="POST">
+        <form method="POST" data-loading-form>
 
             {% csrf_token %}
 
             {% if form.errors %}
-                <div class="errors">
-                    {{ form.errors }}
+                <div class="errors" role="alert" aria-live="assertive">
+                    <strong>يرجى مراجعة البيانات التالية:</strong>
+                    <ul>
+                        {% for field in form %}
+                            {% for error in field.errors %}
+                                <li><a href="#{{ field.id_for_label }}">{{ field.label }}: {{ error }}</a></li>
+                            {% endfor %}
+                        {% endfor %}
+                    </ul>
                 </div>
             {% endif %}
 
-            {{ form.as_p }}
+            {% for field in form %}
+                <p{% if field.errors %} class="has-error"{% endif %}>
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                        <ul class="field-errors" id="{{ field.auto_id }}_error" aria-live="polite">
+                            {% for error in field.errors %}<li>{{ error }}</li>{% endfor %}
+                        </ul>
+                    {% endif %}
+                </p>
+            {% endfor %}
 
-            <button type="submit" class="submit-btn">
+            <button type="submit" class="submit-btn" data-loading-text="جارٍ تأكيد الطلب...">
                 تأكيد الطلب
             </button>
 
@@ -202,7 +232,7 @@
             العودة لتفاصيل المنتج
         </a>
 
-    </div>
+    </main>
 
 </div>
 
@@ -210,5 +240,6 @@
     EL SAYAD FASHION © 2026
 </footer>
 
+<script defer src="{% static 'products/storefront.js' %}"></script>
 </body>
 </html>

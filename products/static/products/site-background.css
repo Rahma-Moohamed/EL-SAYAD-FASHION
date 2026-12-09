@@ -5,6 +5,12 @@ body {
     background-color: #f7f7f5;
 }
 
+body > header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
 @media (max-width: 700px) {
     body {
         background-attachment: scroll;

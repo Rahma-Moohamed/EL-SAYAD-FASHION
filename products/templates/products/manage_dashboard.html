@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>لوحة التقارير | EL SAYAD FASHION</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; background: #f4f6f8; color: #1d2b3c; font-family: Tahoma, Arial, sans-serif; }
+        header { display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; padding: 18px 5%; background: #14263b; color: #fff; border-bottom: 3px solid #c6a15b; }
+        header a { color: #fff; text-decoration: none; font-weight: bold; }
+        nav { display: flex; gap: 18px; flex-wrap: wrap; }
+        main { width: min(1250px, calc(100% - 32px)); margin: 35px auto 70px; }
+        h1 { margin: 8px 0; font-size: clamp(25px, 4vw, 34px); }
+        h2 { margin: 0; font-size: 18px; }
+        .eyebrow { color: #a47c45; font-size: 12px; font-weight: bold; }
+        .intro { margin: 0 0 22px; color: #74808d; line-height: 1.8; }
+        .panel, .metric { border: 1px solid #e8ebee; border-radius: 13px; background: #fff; box-shadow: 0 6px 20px #132a4008; }
+        .filters { display: flex; align-items: end; gap: 12px; flex-wrap: wrap; padding: 18px; margin-bottom: 20px; }
+        .field { display: grid; gap: 6px; min-width: 150px; }
+        label { font-size: 12px; font-weight: bold; }
+        input, select { min-height: 40px; padding: 8px 10px; border: 1px solid #dfe3e8; border-radius: 7px; font: inherit; }
+        button, .button { border: 0; border-radius: 7px; padding: 11px 15px; background: #a47c45; color: #fff; font: bold 13px Tahoma, Arial, sans-serif; text-decoration: none; cursor: pointer; }
+        button.secondary { background: #263445; }
+        .errors { color: #a62f38; font-size: 12px; }
+        .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 13px; margin: 20px 0; }
+        .metric { padding: 17px 19px; }
+        .metric span { color: #74808d; font-size: 12px; }
+        .metric strong { display: block; margin-top: 9px; font-size: 25px; }
+        .metric small { display: block; margin-top: 6px; color: #74808d; line-height: 1.6; }
+        .sections { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 20px; }
+        .panel { overflow: hidden; }
+        .panel h2 { padding: 17px 19px; border-bottom: 1px solid #edf0f2; }
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; text-align: right; }
+        th, td { padding: 12px 14px; border-bottom: 1px solid #edf0f2; font-size: 13px; white-space: nowrap; }
+        th { background: #f9fafb; color: #74808d; font-size: 12px; }
+        tr:last-child td { border-bottom: 0; }
+        .empty, .notice { padding: 18px; color: #74808d; line-height: 1.7; }
+        .notice { margin-bottom: 15px; border-radius: 8px; background: #fff8e9; }
+        .wide { grid-column: 1 / -1; }
+        .period { margin: 0 0 16px; color: #74808d; font-size: 13px; }
+        @media(max-width: 780px) { .sections { grid-template-columns: 1fr; } }
+    </style>
+    <link rel="stylesheet" href="{% static 'products/site-background.css' %}">
+</head>
+<body>
+    <header>
+        <a href="{% url 'home' %}">EL SAYAD · FASHION</a>
+        <nav>
+            <a href="{% url 'manage_dashboard' %}">لوحة التقارير</a>
+            {% if perms.products.view_order %}<a href="{% url 'manage_orders' %}">إدارة الطلبات</a>{% endif %}
+            {% if perms.products.view_product %}<a href="{% url 'manage_products' %}">إدارة المنتجات</a>{% endif %}
+            <a href="{% url 'admin:index' %}">لوحة Django</a>
+        </nav>
+    </header>
+    <main>
+        <span class="eyebrow">نظرة عامة على المتجر</span>
+        <h1>لوحة التقارير</h1>
+        <p class="intro">تعرض أعداد الطلبات حسب تاريخ إنشاء الطلب، وصافي التحصيلات والاستردادات حسب تاريخ تسجيل العملية. التاريخ المحلي للتقارير هو القاهرة.</p>
+
+        <form class="panel filters" method="get">
+            <div class="field">
+                <label for="{{ filter_form.start_date.id_for_label }}">{{ filter_form.start_date.label }}</label>
+                {{ filter_form.start_date }}
+                {% for error in filter_form.start_date.errors %}<span class="errors">{{ error }}</span>{% endfor %}
+            </div>
+            <div class="field">
+                <label for="{{ filter_form.end_date.id_for_label }}">{{ filter_form.end_date.label }}</label>
+                {{ filter_form.end_date }}
+                {% for error in filter_form.end_date.errors %}<span class="errors">{{ error }}</span>{% endfor %}
+            </div>
+            <div class="field">
+                <label for="{{ filter_form.status.id_for_label }}">{{ filter_form.status.label }}</label>
+                {{ filter_form.status }}
+                {% for error in filter_form.status.errors %}<span class="errors">{{ error }}</span>{% endfor %}
+            </div>
+            <button type="submit">تطبيق الفلاتر</button>
+            <button class="secondary" type="submit" name="export" value="orders">تصدير الطلبات CSV</button>
+            {% if can_export_sales %}<button class="secondary" type="submit" name="export" value="sales">تصدير سجل المبيعات CSV</button>{% endif %}
+        </form>
+
+        {% if filter_form.non_field_errors %}
+            <div class="notice">{% for error in filter_form.non_field_errors %}{{ error }}{% endfor %}</div>
+        {% endif %}
+        {% if filter_form.is_bound and not filter_form.is_valid %}
+            <div class="notice">تعذر إنشاء التقرير. صحح نطاق التاريخ ثم أعد المحاولة.</div>
+        {% else %}
+            <p class="period">الفترة: {{ start_date|date:'Y-m-d' }} — {{ end_date|date:'Y-m-d' }} · الافتراضي هو الشهر الحالي حتى اليوم.</p>
+            <section class="metrics">
+                <article class="metric"><span>إجمالي الطلبات بالفترة</span><strong>{{ status_counts.total }}</strong></article>
+                <article class="metric"><span>طلبات اليوم (القاهرة)</span><strong>{{ todays_orders }}</strong></article>
+                <article class="metric"><span>طلبات معلقة</span><strong>{{ status_counts.pending }}</strong></article>
+                <article class="metric"><span>طلبات تم تسليمها</span><strong>{{ status_counts.delivered }}</strong></article>
+                <article class="metric"><span>طلبات ملغاة</span><strong>{{ status_counts.cancelled }}</strong></article>
+                <article class="metric"><span>طلبات مرتجعة</span><strong>{{ returned_orders }}</strong><small>بحالة الشحنة «مرتجع» ضمن الفترة.</small></article>
+                {% if can_view_sales %}
+                    <article class="metric"><span>صافي المبيعات بالفترة</span><strong>{{ net_sales|floatformat:2 }} جنيه</strong><small>تحصيلات مسجلة {{ collected|floatformat:2 }} ناقص استردادات مسجلة {{ refunded|floatformat:2 }}.</small></article>
+                {% endif %}
+                {% if can_view_customers %}
+                    <article class="metric"><span>حسابات العملاء</span><strong>{{ customer_count }}</strong></article>
+                    <article class="metric"><span>حسابات التجار</span><strong>{{ trader_count }}</strong></article>
+                {% endif %}
+                {% if can_view_inventory %}
+                    <article class="metric"><span>منتجات بها مقاس/لون منخفض المخزون</span><strong>{{ low_stock_product_count }}</strong><small>الحد الافتراضي: {{ low_stock_threshold }} قطع أو أقل.</small></article>
+                {% endif %}
+            </section>
+
+            <section class="sections">
+                {% if can_view_product_sales %}
+                    <div class="panel">
+                        <h2>الأكثر طلبًا بالفترة</h2>
+                        {% if best_sellers %}
+                            <div class="table-wrap"><table><thead><tr><th>المنتج</th><th>الكمية</th></tr></thead><tbody>
+                                {% for product in best_sellers %}<tr><td>{{ product.product__name }}</td><td>{{ product.units }}</td></tr>{% endfor %}
+                            </tbody></table></div>
+                        {% else %}<div class="empty">لا توجد بنود طلبات في الفترة المحددة.</div>{% endif %}
+                    </div>
+                {% endif %}
+                {% if can_view_inventory %}
+                    <div class="panel">
+                        <h2>المخزون المنخفض</h2>
+                        {% if low_stock_variants %}
+                            <div class="table-wrap"><table><thead><tr><th>المنتج</th><th>المقاس</th><th>اللون</th><th>المتاح</th></tr></thead><tbody>
+                                {% for variant in low_stock_variants %}<tr><td>{{ variant.product.name }}</td><td>{{ variant.size }}</td><td>{{ variant.color }}</td><td>{{ variant.quantity }}</td></tr>{% endfor %}
+                            </tbody></table></div>
+                        {% else %}<div class="empty">لا توجد كميات معروفة تحت الحد. أدخل كميات الجرد من سجلات مخزون المقاس/اللون في لوحة Django؛ الكميات غير المدخلة لا تُحسب صفرًا.</div>{% endif %}
+                    </div>
+                {% endif %}
+                <div class="panel wide">
+                    <h2>الطلبات في الفترة</h2>
+                    {% if recent_orders %}
+                        <div class="table-wrap"><table><thead><tr><th>رقم الطلب</th><th>التاريخ</th><th>حالة الطلب</th><th>حالة الشحنة</th><th>حالة الدفع</th></tr></thead><tbody>
+                            {% for order in recent_orders %}<tr><td><a href="{% url 'admin:products_purchaseorder_change' order.id %}">#{{ order.id }}</a></td><td>{{ order.created_at|date:'Y-m-d H:i' }}</td><td>{{ order.get_status_display }}</td><td>{{ order.get_shipment_status_display }}</td><td>{{ order.get_payment_status_display }}</td></tr>{% endfor %}
+                        </tbody></table></div>
+                    {% else %}<div class="empty">لا توجد طلبات تطابق الفلاتر.</div>{% endif %}
+                </div>
+            </section>
+            {% if not can_view_sales or not can_view_customers or not can_view_inventory or not can_view_product_sales %}
+                <p class="notice">بعض المؤشرات مخفية بسبب صلاحيات الحساب. اطلب من المسؤول منح صلاحيات العرض المناسبة في لوحة Django.</p>
+            {% endif %}
+        {% endif %}
+    </main>
+</body>
+</html>

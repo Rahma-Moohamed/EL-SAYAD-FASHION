@@ -70,6 +70,7 @@
         <nav>
             <a href="{% url 'home' %}">المتجر</a>
             <a href="{% url 'product_list' %}">عرض المنتجات</a>
+            {% if perms.products.view_purchaseorder %}<a href="{% url 'manage_dashboard' %}">لوحة التقارير</a>{% endif %}
             <a href="{% url 'manage_orders' %}">طلبات التجار</a>
             <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">تسجيل الخروج</button></form>
         </nav>

@@ -22,10 +22,14 @@
         }
 
         header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
             background: #263445;
             color: white;
-            text-align: center;
-            padding: 25px;
+            padding: 22px 5%;
         }
 
         header h1 {
@@ -130,22 +134,26 @@
             }
         }
     
-        body { background: linear-gradient(90deg, rgba(13,30,49,.80), rgba(13,30,49,.45)), url("https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=1600") center/cover fixed; }
+        body { background: linear-gradient(90deg, rgba(13,30,49,.80), rgba(13,30,49,.45)), url("{% static 'products/children-denim-hero.png' %}") center/cover fixed; }
         .container { padding-top: 55px; padding-bottom: 55px; }
         .success-box { box-shadow: 0 15px 45px rgba(0,0,0,.20); }
+        .brand { color: inherit; text-decoration: none; font: bold 22px Georgia, serif; letter-spacing: 3px; }
+        @media(max-width: 700px) { header { justify-content: center; } .success-box { padding: 30px 18px; } }
 
     </style>
     <link rel="stylesheet" href="{% static 'products/site-background.css' %}">
+    <link rel="stylesheet" href="{% static 'products/storefront.css' %}">
 </head>
 
 <body>
 
+<a class="skip-link" href="#main-content">تخطي إلى المحتوى</a>
 <header>
-    <h1>EL SAYAD FASHION</h1>
-    <p>DENIM COLLECTION</p>
+    <a class="brand" href="{% url 'home' %}">EL SAYAD · FASHION</a>
+    {% include 'products/storefront_navigation.html' %}
 </header>
 
-<div class="container">
+<main class="container" id="main-content">
 
     <div class="success-box">
 
@@ -162,8 +170,10 @@
             <div>العميل: <strong>{{ customer_name }}</strong></div>
             <div>
                 عنوان التوصيل:
-                <strong>{{ address }}</strong>
-            </div>
+                <strong>{{ purchase_order.governorate }} - {{ purchase_order.area }} - {{ address }}</strong>
+            </main>
+            <div>طريقة الدفع: <strong>الدفع نقدًا عند الاستلام</strong></div>
+            <div>تكلفة الشحن: <strong>سيتم تأكيدها عند مراجعة الطلب</strong></div>
             <hr>
             {% for order in orders %}
                 <div>
@@ -191,6 +201,9 @@
             <a href="{% url 'product_list' %}" class="btn secondary">
                 تصفح المنتجات
             </a>
+            {% if user.is_authenticated %}
+                <a href="{% url 'my_orders' %}" class="btn primary">طلباتي وتتبع الشحنات</a>
+            {% endif %}
 
         </div>
 

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>إنشاء حساب | EL SAYAD FASHION</title>
+    <link rel="stylesheet" href="{% static 'products/site-background.css' %}">
+    <link rel="stylesheet" href="{% static 'products/storefront.css' %}">
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; min-height: 100vh; color: #1d2b3c; font-family: Tahoma, Arial, sans-serif; }
+        header { display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; padding: 18px 5%; background: #14263b; color: #fff; border-bottom: 3px solid #c6a15b; }
+        .brand { color: inherit; text-decoration: none; font: bold 20px Georgia, serif; letter-spacing: 3px; }
+        main { width: min(660px, calc(100% - 32px)); margin: 38px auto 70px; }
+        .card { padding: clamp(22px, 5vw, 42px); border: 1px solid #e8ebee; border-radius: 16px; background: #fff; box-shadow: 0 12px 32px #132a4012; }
+        .eyebrow { color: #a47c45; font-size: 12px; font-weight: bold; }
+        h1 { margin: 8px 0; font-size: clamp(25px, 5vw, 32px); }
+        .intro, .note { color: #687584; line-height: 1.8; }
+        .intro { margin: 0 0 24px; }
+        .field { margin-bottom: 18px; }
+        label { display: block; margin-bottom: 8px; font-size: 14px; font-weight: bold; }
+        .required { color: #a62f38; font-size: 12px; }
+        .form-control { width: 100%; min-height: 46px; padding: 11px 12px; border: 1px solid #dfe3e8; border-radius: 9px; color: #263445; background: #fff; font: inherit; }
+        .form-control:focus { outline: none; border-color: #b48b50; box-shadow: 0 0 0 3px #d5ad6226; }
+        .help { margin-top: 6px; color: #687584; font-size: 12px; line-height: 1.7; }
+        .help ul { padding-inline-start: 20px; }
+        .field-errors a { color: inherit; }
+        .error-summary, .success-message { margin-bottom: 18px; padding: 12px 14px; border-radius: 8px; line-height: 1.7; }
+        .error-summary { background: #fff0f0; color: #a62f38; }
+        .success-message { background: #edf8f1; color: #24633b; }
+        .submit { width: 100%; min-height: 48px; border: 0; border-radius: 9px; background: #14263b; color: #fff; font: bold 15px Tahoma, Arial, sans-serif; cursor: pointer; }
+        .submit:hover { background: #a47c45; }
+        .note { margin: 18px 0 0; font-size: 13px; }
+        .account-links { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+        .account-links a { color: #6b7784; font-size: 13px; }
+        @media(max-width: 700px) { header { justify-content: center; } }
+    </style>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">تخطي إلى المحتوى</a>
+    <header>
+        <a class="brand" href="{% url 'home' %}">EL SAYAD · FASHION</a>
+        {% include 'products/storefront_navigation.html' %}
+    </header>
+    <main id="main-content">
+        <section class="card" aria-labelledby="registration-title">
+            <span class="eyebrow">حساب الصياد للأزياء</span>
+            <h1 id="registration-title">إنشاء حساب جديد</h1>
+            <p class="intro">أنشئ حسابًا لمتابعة طلباتك وشحناتك بسهولة.</p>
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="success-message" role="status">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+            {% if form.errors %}
+                <div class="error-summary" role="alert" aria-live="assertive">
+                    <strong>تعذر إنشاء الحساب. راجع البيانات التالية:</strong>
+                    <ul>
+                        {% for field in form %}
+                            {% for error in field.errors %}
+                                <li><a href="#{{ field.id_for_label }}">{{ field.label }}: {{ error }}</a></li>
+                            {% endfor %}
+                        {% endfor %}
+                        {% for error in form.non_field_errors %}<li>{{ error }}</li>{% endfor %}
+                    </ul>
+                </div>
+            {% endif %}
+            <form method="post" data-loading-form>
+                {% csrf_token %}
+                {% for field in form %}
+                    <div class="field">
+                        <label for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                            {% if field.field.required %}<span class="required">مطلوب</span>{% endif %}
+                        </label>
+                        {{ field }}
+                        {% if field.help_text %}<div class="help" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</div>{% endif %}
+                        {% if field.errors %}
+                            <ul class="field-errors" id="{{ field.auto_id }}_error" aria-live="polite">
+                                {% for error in field.errors %}<li>{{ error }}</li>{% endfor %}
+                            </ul>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+                <button class="submit" type="submit" data-loading-text="جارٍ إنشاء الحساب...">إنشاء الحساب</button>
+            </form>
+            <p class="note">يبدأ الحساب الجديد كحساب عميل. يمكن لمسؤول المتجر تحديث تصنيف الحساب لاحقًا.</p>
+            <div class="account-links">
+                <a href="{% url 'login' %}">لديك حساب؟ سجّل الدخول</a>
+                <a href="{% url 'product_list' %}">متابعة التسوق كضيف</a>
+            </div>
+        </section>
+    </main>
+    <script defer src="{% static 'products/storefront.js' %}"></script>
+</body>
+</html>

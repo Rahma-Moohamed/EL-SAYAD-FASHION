@@ -317,10 +317,12 @@
         }
     </style>
     <link rel="stylesheet" href="{% static 'products/site-background.css' %}">
+    <link rel="stylesheet" href="{% static 'products/storefront.css' %}">
 </head>
 
 <body>
 
+<a class="skip-link" href="#main-content">تخطي إلى المحتوى</a>
 <header>
 
     <div class="logo">
@@ -328,13 +330,16 @@
         <span>FASHION</span>
     </div>
 
-    <nav>
+    <nav aria-label="التنقل الرئيسي">
         <a href="{% url 'home' %}">الرئيسية</a>
         <a href="{% url 'boys' %}">الأولادي</a>
         <a href="{% url 'girls' %}">البناتي</a>
         <a href="{% url 'product_list' %}">جميع المنتجات</a>
         <a href="{% url 'contact' %}">تواصل معنا</a>
         <a href="{% url 'cart' %}">سلة التسوق</a>
+        {% if user.is_authenticated %}
+            <a href="{% url 'my_orders' %}">طلباتي وتتبع الشحنات</a>
+        {% endif %}
         {% if user.is_staff %}
             <a class="account-link" href="{% url 'manage_products' %}">إدارة المنتجات</a>
             <a class="account-link" href="{% url 'manage_orders' %}">طلبات التجار</a>
@@ -345,12 +350,14 @@
                 <button class="account-link" type="submit">تسجيل الخروج</button>
             </form>
         {% else %}
-            <a class="account-link" href="{% url 'login' %}">دخول العملاء</a>
+            <a class="account-link" href="{% url 'login' %}">تسجيل الدخول</a>
+            <a class="account-link" href="{% url 'register' %}">إنشاء حساب</a>
         {% endif %}
     </nav>
 
 </header>
 
+<main id="main-content">
 <section class="hero">
 
     <div>
@@ -386,8 +393,10 @@
     <div class="collection boys">
 
         <img
-            src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=900"
-            alt="ملابس الأولادي">
+            src="{% static 'products/children-denim-hero.png' %}"
+            alt="أطفال يرتدون ملابس جينز من مجموعة الأولادي"
+            loading="lazy"
+            decoding="async">
 
         <div class="collection-info">
 
@@ -412,8 +421,10 @@
     <div class="collection girls">
 
         <img
-            src="https://www.ido.it/images/variante/1250x1250/giubbotto-jeans-bambina-da-9-mesi-a-8-an-stone-bleach-fronte-01-1804637100-7350.jpg"
-            alt="ملابس البناتي">
+            src="{% static 'products/site-background.png' %}"
+            alt="أطفال يرتدون ملابس جينز من مجموعة البناتي"
+            loading="lazy"
+            decoding="async">
 
         <div class="collection-info">
 
@@ -470,6 +481,8 @@
     </div>
 
 </section>
+
+</main>
 
 <footer>
 

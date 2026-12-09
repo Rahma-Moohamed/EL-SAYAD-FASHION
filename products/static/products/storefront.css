@@ -1,0 +1,113 @@
+:focus-visible {
+    outline: 3px solid #a47c45;
+    outline-offset: 3px;
+}
+
+.skip-link {
+    position: absolute;
+    z-index: 20;
+    top: 8px;
+    inset-inline-start: 8px;
+    padding: 10px 14px;
+    transform: translateY(-160%);
+    border-radius: 7px;
+    background: #fff;
+    color: #14263b;
+    font-weight: bold;
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
+.storefront-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+}
+
+.storefront-nav a,
+.storefront-nav button {
+    color: inherit;
+    font: bold 14px Tahoma, Arial, sans-serif;
+}
+
+.storefront-nav a {
+    text-decoration: none;
+}
+
+.storefront-nav a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.storefront-nav form {
+    margin: 0;
+}
+
+.storefront-nav button {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.storefront-nav button:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.field-errors {
+    margin: 6px 0 0;
+    padding-inline-start: 20px;
+    color: #a62f38;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+button[aria-busy="true"]::after {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    margin-inline-start: 9px;
+    border: 2px solid currentColor;
+    border-inline-start-color: transparent;
+    border-radius: 50%;
+    content: "";
+    vertical-align: -2px;
+    animation: storefront-spin 0.7s linear infinite;
+}
+
+button:disabled {
+    cursor: wait;
+    opacity: 0.75;
+}
+
+@keyframes storefront-spin {
+    to { transform: rotate(360deg); }
+}
+
+@media (max-width: 600px) {
+    input,
+    select,
+    textarea {
+        font-size: 16px;
+    }
+
+    .storefront-nav {
+        gap: 12px 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

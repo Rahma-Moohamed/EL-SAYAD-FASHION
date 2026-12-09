@@ -8,8 +8,8 @@
     <style>
         * { box-sizing: border-box; }
         body { margin: 0; background: #f4f6f8; color: #1d2b3c; font-family: Tahoma, Arial, sans-serif; }
-        header { padding: 20px max(5%, calc((100% - 1100px)/2)); background: #14263b; color: #fff; border-bottom: 3px solid #c6a15b; }
-        header a { color: inherit; text-decoration: none; font: bold 19px Georgia, serif; letter-spacing: 3px; }
+        header { display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; padding: 18px max(5%, calc((100% - 1100px)/2)); background: #14263b; color: #fff; border-bottom: 3px solid #c6a15b; }
+        header > a { color: inherit; text-decoration: none; font: bold 19px Georgia, serif; letter-spacing: 3px; }
         main { width: min(760px, calc(100% - 32px)); margin: 42px auto 70px; }
         .back { color: #657384; text-decoration: none; font-size: 13px; }
         .back:hover { color: #a47c45; }
@@ -36,9 +36,19 @@
         @media(max-width: 560px) { .fields { grid-template-columns: 1fr; } .fields p:has(#id_description) { grid-column: auto; } .buttons { align-items: stretch; flex-direction: column; } .submit { width: 100%; } .cancel { text-align: center; padding: 10px; } }
     </style>
     <link rel="stylesheet" href="{% static 'products/site-background.css' %}">
+    <link rel="stylesheet" href="{% static 'products/storefront.css' %}">
 </head>
 <body>
-    <header><a href="{% url 'manage_products' %}">EL SAYAD · FASHION</a></header>
+    <header>
+        <a href="{% url 'manage_products' %}">EL SAYAD · FASHION</a>
+        <nav class="storefront-nav" aria-label="تنقل الإدارة">
+            <a href="{% url 'home' %}">المتجر</a>
+            <a href="{% url 'manage_products' %}">إدارة المنتجات</a>
+            {% if perms.products.view_order %}<a href="{% url 'manage_orders' %}">الطلبات</a>{% endif %}
+            {% if perms.products.view_purchaseorder %}<a href="{% url 'manage_dashboard' %}">التقارير</a>{% endif %}
+            <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">تسجيل الخروج</button></form>
+        </nav>
+    </header>
     <main>
         <a class="back" href="{% url 'manage_products' %}">← العودة إلى إدارة المنتجات</a>
         <section class="card">
