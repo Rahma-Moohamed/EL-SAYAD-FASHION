@@ -205,4 +205,8 @@ LOGGING = {
             'propagate': False,
         },
     },
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> 830f45a3ed281babc299498e5ac7c3074e050a2a
