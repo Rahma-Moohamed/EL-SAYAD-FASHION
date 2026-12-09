@@ -1,5 +1,6 @@
 import os
 import shutil
+import warnings
 from datetime import timedelta
 from pathlib import Path
 from django.core.exceptions import ImproperlyConfigured
@@ -150,8 +151,11 @@ if cloudinary_url:
         },
     }
 elif os.environ.get('VERCEL'):
-    raise ImproperlyConfigured(
-        'CLOUDINARY_URL must be configured on Vercel to store uploaded media.'
+    warnings.warn(
+        'CLOUDINARY_URL is unset; media uploads on Vercel use local storage and '
+        'will not persist across deployments.',
+        RuntimeWarning,
+        stacklevel=2,
     )
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
