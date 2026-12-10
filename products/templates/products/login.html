@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 {% load static %}
-<html lang="ar" dir="rtl">
+<html lang="{% if current_language == 'en' %}en{% else %}ar{% endif %}" dir="{% if current_language == 'en' %}ltr{% else %}rtl{% endif %}" data-language="{{ current_language }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -73,6 +73,7 @@
     <link rel="stylesheet" href="{% static 'products/site-background.css' %}">
 </head>
 <body>
+<script src="{% static 'products/language-switcher.js' %}" defer></script>
     <main class="login-shell">
         <section class="brand-panel">
             <div class="brand">EL SAYAD · FASHION</div>

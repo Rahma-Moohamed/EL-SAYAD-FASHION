@@ -1,7 +1,7 @@
 
 <!DOCTYPE html>
 {% load static %}
-<html lang="ar" dir="rtl">
+<html lang="{% if current_language == 'en' %}en{% else %}ar{% endif %}" dir="{% if current_language == 'en' %}ltr{% else %}rtl{% endif %}" data-language="{{ current_language }}">
 
 <head>
     <meta charset="UTF-8">
@@ -248,11 +248,19 @@
         body { background: linear-gradient(rgba(247,247,245,.94), rgba(247,247,245,.96)), url("https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=1500&sat=-25") center/cover fixed; }
         .container { background: rgba(255,255,255,.82); border-radius: 18px; padding: 24px; }
 
+{% include 'products/_cart_nav_style.html' %}
+        nav .cart-link {
+            --cart-badge-bg: #a47c45;
+            --cart-badge-color: #ffffff;
+            --cart-badge-empty-bg: #ece7dc;
+            --cart-badge-empty-color: #263445;
+        }
     </style>
     <link rel="stylesheet" href="{% static 'products/site-background.css' %}">
 </head>
 
 <body>
+<script src="{% static 'products/language-switcher.js' %}" defer></script>
 
 <header>
     <h1>EL SAYAD FASHION</h1>
@@ -263,7 +271,7 @@
     <a href="{% url 'home' %}">الرئيسية</a>
     <a href="{% url 'boys' %}">أولادي</a>
     <a href="{% url 'girls' %}">بناتي</a>
-    <a href="{% url 'cart' %}">سلة التسوق</a>
+    {% include 'products/_cart_nav_link.html' %}
 </nav>
 
 <div class="container">

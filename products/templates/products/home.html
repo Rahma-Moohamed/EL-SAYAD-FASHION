@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 {% load static %}
-<html lang="ar" dir="rtl">
+<html lang="{% if current_language == 'en' %}en{% else %}ar{% endif %}" dir="{% if current_language == 'en' %}ltr{% else %}rtl{% endif %}" data-language="{{ current_language }}">
 
 <head>
     <meta charset="UTF-8">
@@ -315,11 +315,13 @@
                 gap: 30px;
             }
         }
+{% include 'products/_cart_nav_style.html' %}
     </style>
     <link rel="stylesheet" href="{% static 'products/site-background.css' %}">
 </head>
 
 <body>
+<script src="{% static 'products/language-switcher.js' %}" defer></script>
 
 <header>
 
@@ -334,7 +336,7 @@
         <a href="{% url 'girls' %}">البناتي</a>
         <a href="{% url 'product_list' %}">جميع المنتجات</a>
         <a href="{% url 'contact' %}">تواصل معنا</a>
-        <a href="{% url 'cart' %}">سلة التسوق</a>
+        {% include 'products/_cart_nav_link.html' %}
         {% if user.is_staff %}
             <a class="account-link" href="{% url 'manage_products' %}">إدارة المنتجات</a>
             <a class="account-link" href="{% url 'manage_orders' %}">طلبات التجار</a>

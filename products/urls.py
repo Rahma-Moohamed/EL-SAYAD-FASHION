@@ -3,6 +3,8 @@ from django.contrib.auth.views import LogoutView
 from . import views
 
 urlpatterns = [
+    path('set-language/', views.set_language, name='set_language'),
+
     # الصفحة الرئيسية
     path('', views.home, name='home'),
 

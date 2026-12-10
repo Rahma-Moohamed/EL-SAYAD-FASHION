@@ -1,7 +1,7 @@
 
 <!DOCTYPE html>
 {% load static %}
-<html lang="ar" dir="rtl">
+<html lang="{% if current_language == 'en' %}en{% else %}ar{% endif %}" dir="{% if current_language == 'en' %}ltr{% else %}rtl{% endif %}" data-language="{{ current_language }}">
 
 <head>
     <meta charset="UTF-8">
@@ -139,6 +139,7 @@
 </head>
 
 <body>
+<script src="{% static 'products/language-switcher.js' %}" defer></script>
 
 <header>
     <h1>EL SAYAD FASHION</h1>

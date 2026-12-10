@@ -192,3 +192,99 @@ class AccountAndProductManagementTests(TestCase):
         self.assertEqual(second_order.size, '2')
         self.assertContains(response, '370.00 جنيه')
         self.assertEqual(self.client.session.get('cart'), {})
+
+    def test_navbar_shows_cart_item_count_across_storefront_pages(self):
+        product = Product.objects.create(
+            name='Navbar badge jeans',
+            category='JEANS',
+            gender='BOYS',
+            price='150.00',
+            sizes='4,6,8',
+            colors='Blue',
+        )
+        second_product = Product.objects.create(
+            name='Navbar badge jacket',
+            category='JACKETS',
+            gender='GIRLS',
+            price='200.00',
+            sizes='4,6',
+            colors='Pink',
+        )
+
+        storefront_urls = [
+            reverse('home'),
+            reverse('product_list'),
+            reverse('boys'),
+            reverse('girls'),
+            reverse('product_detail', args=[product.id]),
+        ]
+
+        for url in storefront_urls:
+            response = self.client.get(url)
+            self.assertEqual(response.status_code, 200)
+            self.assertContains(
+                response,
+                '<span class="cart-count is-empty">0</span>',
+                html=True,
+            )
+
+        self.client.post(
+            reverse('add_to_cart', args=[product.id]),
+            {'age': '6', 'color': 'Blue', 'size': '4', 'quantity': '2'},
+        )
+        self.client.post(
+            reverse('add_to_cart', args=[second_product.id]),
+            {'age': '6', 'color': 'Pink', 'size': '4', 'quantity': '1'},
+        )
+
+        for url in storefront_urls:
+            response = self.client.get(url)
+            self.assertContains(
+                response,
+                '<span class="cart-count">3</span>',
+                html=True,
+            )
+
+        second_product.available = False
+        second_product.save()
+
+        home_response = self.client.get(reverse('home'))
+        self.assertContains(
+            home_response,
+            '<span class="cart-count">2</span>',
+            html=True,
+        )
+
+        line_id = next(
+            key
+            for key, item in self.client.session['cart'].items()
+            if item.get('product_id') == product.id
+        )
+        self.client.post(
+            reverse('update_cart_item', args=[line_id]),
+            {'action': 'remove'},
+        )
+        self.assertContains(
+            self.client.get(reverse('home')),
+            '<span class="cart-count is-empty">0</span>',
+            html=True,
+        )
+
+    def test_navbar_cart_count_ignores_malformed_session_cart(self):
+        session = self.client.session
+        session['cart'] = {
+            'bad-entry': 'not-a-dict',
+            'bad-id': {'product_id': 'abc', 'quantity': 2},
+            'bad-qty': {'product_id': 999, 'quantity': 'two'},
+            'bool-qty': {'product_id': 999, 'quantity': True},
+        }
+        session.save()
+
+        response = self.client.get(reverse('home'))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(
+            response,
+            '<span class="cart-count is-empty">0</span>',
+            html=True,
+        )
+

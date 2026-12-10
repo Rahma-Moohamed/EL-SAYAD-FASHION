@@ -1,0 +1,1 @@
+<a class="cart-link" href="{% url 'cart' %}"><span>سلة التسوق</span><span class="cart-count{% if not cart_item_count %} is-empty{% endif %}">{{ cart_item_count|default:0 }}</span></a>
