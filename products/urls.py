@@ -4,6 +4,7 @@ from . import views
 
 urlpatterns = [
     path('stored-media/<path:name>', views.stored_media, name='stored_media'),
+    path('set-language/', views.set_language, name='set_language'),
 
     # الصفحة الرئيسية
     path('', views.home, name='home'),

@@ -140,6 +140,15 @@ class AccountAndProductManagementTests(TestCase):
         })
         self.assertRedirects(response, reverse('home'))
 
+    def test_language_switch_updates_session_and_redirects_to_next_url(self):
+        response = self.client.get(
+            reverse('set_language'),
+            {'language': 'en', 'next': '/'},
+        )
+
+        self.assertRedirects(response, reverse('home'))
+        self.assertEqual(self.client.session['language'], 'en')
+
     def test_public_registration_creates_a_customer_account_and_shows_login_confirmation(self):
         response = self.client.get(reverse('register'))
         self.assertEqual(response.status_code, 200)
