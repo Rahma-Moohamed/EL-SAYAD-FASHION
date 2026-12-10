@@ -247,7 +247,6 @@
     
         .availability { display: inline-block; padding: 6px 11px; border-radius: 999px; background: #edf8f1; color: #24633b; font-size: 13px; font-weight: bold; }
 
-{% include 'products/_cart_nav_style.html' %}
         nav .cart-link {
             --cart-badge-bg: #a47c45;
             --cart-badge-color: #ffffff;
@@ -272,7 +271,7 @@
     <a href="{% url 'home' %}">الرئيسية</a>
     <a href="{% url 'boys' %}">أولادي</a>
     <a href="{% url 'girls' %}">بناتي</a>
-    <a href="{% url 'cart' %}">سلة التسوق</a>
+    {% include 'products/_cart_nav_link.html' %}
 </nav>
 
 <main class="container" id="main-content">

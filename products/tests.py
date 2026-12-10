@@ -149,6 +149,28 @@ class AccountAndProductManagementTests(TestCase):
         self.assertRedirects(response, reverse('home'))
         self.assertEqual(self.client.session['language'], 'en')
 
+    def test_navigation_displays_cart_item_quantity(self):
+        product = Product.objects.create(
+            name='Navigation cart jeans',
+            category='JEANS',
+            gender='BOYS',
+            price='100.00',
+            sizes='4,6',
+            colors='Blue',
+        )
+        session = self.client.session
+        session['cart'] = {
+            'test-line': {
+                'product_id': product.id,
+                'quantity': 3,
+            },
+        }
+        session.save()
+
+        response = self.client.get(reverse('home'))
+
+        self.assertContains(response, '<span class="cart-count">3</span>', html=True)
+
     def test_public_registration_creates_a_customer_account_and_shows_login_confirmation(self):
         response = self.client.get(reverse('register'))
         self.assertEqual(response.status_code, 200)

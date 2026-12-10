@@ -1,7 +1,7 @@
 <nav class="storefront-nav" aria-label="التنقل الرئيسي">
     <a href="{% url 'home' %}">الرئيسية</a>
     <a href="{% url 'product_list' %}">المنتجات</a>
-    <a href="{% url 'cart' %}">سلة التسوق</a>
+    {% include 'products/_cart_nav_link.html' %}
     {% if user.is_authenticated %}
         <a href="{% url 'my_orders' %}">طلباتي وتتبع الشحنات</a>
         <form method="post" action="{% url 'logout' %}">

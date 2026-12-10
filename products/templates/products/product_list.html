@@ -394,7 +394,6 @@
         .page-banner h2, .page-banner p { color: #fff; }
         .page-banner p { color: #f0d59c; }
 
-{% include 'products/_cart_nav_style.html' %}
 </style>
     <link rel="stylesheet" href="{% static 'products/site-background.css' %}">
     <link rel="stylesheet" href="{% static 'products/storefront.css' %}">
@@ -436,7 +435,7 @@
             <a href="{% url 'contact' %}">
                 تواصل معنا
             </a>
-            <a href="{% url 'cart' %}">سلة التسوق</a>
+            {% include 'products/_cart_nav_link.html' %}
             {% if user.is_staff %}
                 <a class="account-link" href="{% url 'manage_products' %}">إدارة المنتجات</a>
             {% endif %}

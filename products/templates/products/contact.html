@@ -218,7 +218,7 @@
         <a href="{% url 'girls' %}">البناتي</a>
         <a href="{% url 'product_list' %}">جميع المنتجات</a>
         <a href="{% url 'contact' %}">تواصل معنا</a>
-        <a href="{% url 'cart' %}">سلة التسوق</a>
+        {% include 'products/_cart_nav_link.html' %}
         {% if user.is_authenticated %}
             <a href="{% url 'my_orders' %}">طلباتي وتتبع الشحنات</a>
         {% else %}
