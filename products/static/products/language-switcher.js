@@ -1,0 +1,532 @@
+(function () {
+    const arToEn = {
+        "الرئيسية": "Home",
+        "الأولادي": "Boys",
+        "البناتي": "Girls",
+        "جميع المنتجات": "All Products",
+        "تواصل معنا": "Contact Us",
+        "سلة التسوق": "Shopping Cart",
+        "إدارة المنتجات": "Manage Products",
+        "إدارة المصنع والمبيعات": "Factory & Sales Management",
+        "طلبات التجار": "Trader Orders",
+        "دخول العملاء": "Customer Login",
+        "تسجيل الخروج": "Logout",
+        "لوحة التحكم": "Admin Panel",
+        "المنتجات": "Products",
+        "عرض المنتجات": "View Products",
+        "المتجر": "Store",
+        "أهلاً بكم في الصياد للأزياء": "Welcome to EL SAYAD FASHION",
+        "تشكيلات جينز أطفال بجودة تناسب البيع بالجملة": "Premium children's denim collections for wholesale",
+        "تسوق الآن": "Shop Now",
+        "تشكيلاتنا": "Our Collections",
+        "اختروا القسم المناسب واكتشفوا موديلاتنا الجديدة": "Choose a category and discover our newest styles",
+        "مجموعة الأولادي": "Boys Collection",
+        "أناقة عملية وجودة عالية تناسب التاجر والمستهلك": "Practical elegance and premium quality for traders and customers",
+        "شاهد الأولادي": "View Boys",
+        "مجموعة البناتي": "Girls Collection",
+        "تصاميم متنوعة بلمسة عصرية تناسب جميع المناسبات": "Modern designs for every occasion",
+        "شاهد البناتي": "View Girls",
+        "أدوات إدارة المصنع والمتجر": "Factory & Store Management",
+        "متابعة الطلبات وحركة البيع بكل وضوح": "Track orders and sales clearly",
+        "إدارة طلبات التجار": "Manage Trader Orders",
+        "إضافة وتعديل وحذف المنتجات وحالة التوفر": "Add, edit, and manage product availability",
+        "إدارة المتجر": "Store Management",
+        "جودة الخامات": "Premium Quality",
+        "خامات واعدة تتحمل الاستخدام اليومي": "Durable fabrics for everyday use",
+        "تشكيلات متنوعة": "Wide Selection",
+        "موديلات تناسب جميع الأعمار والمناسبات": "Styles for every age and occasion",
+        "بيع جملة وتجزئة": "Wholesale & Retail",
+        "خدمة مرنة تناسب التاجر والعملاء": "Flexible service for traders and customers",
+        "الأناقة تبدأ من هنا": "Elegance starts here",
+        "الصياد للأزياء © 2026": "EL SAYAD FASHION © 2026",
+        "اكتشفوا أحدث موديلات الصياد للأزياء واختاروا ما يناسبكم": "Discover the latest EL SAYAD FASHION styles and choose what suits you",
+        "ابحث عن منتج": "Search for a product",
+        "التصنيف": "Category",
+        "جميع التصنيفات": "All Categories",
+        "ترتيب حسب": "Sort by",
+        "الأحدث": "Newest",
+        "السعر: من الأقل للأعلى": "Price: Low to High",
+        "السعر: من الأعلى للأقل": "Price: High to Low",
+        "بحث وتصفية": "Search & Filter",
+        "إلغاء الفلتر": "Clear Filters",
+        "منتجاتنا": "Our Products",
+        "عدد المنتجات": "Products count",
+        "لا توجد صورة": "No image",
+        "جنيه": "EGP",
+        "عرض التفاصيل": "View Details",
+        "لا توجد منتجات حاليًا": "No products available",
+        "جربوا اختيار تصنيف آخر أو تصفحوا جميع المنتجات": "Try another category or browse all products",
+        "اختياراتك": "Your selections",
+        "راجع المنتجات والمقاسات قبل إتمام الطلب": "Review products and sizes before completing your order",
+        "العمر": "Age",
+        "سنة": "years",
+        "اللون": "Color",
+        "المقاس": "Size",
+        "للقطعة": "per piece",
+        "الكمية": "Quantity",
+        "تحديث": "Update",
+        "حذف من السلة": "Remove",
+        "ملخص الطلب": "Order Summary",
+        "المجموع": "Total",
+        "متابعة إلى إتمام الطلب": "Continue to Checkout",
+        "مواصلة التسوق": "Continue Shopping",
+        "سلة التسوق فارغة": "Your cart is empty",
+        "أضفوا منتجات قبل الانتقال إلى إتمام الطلب": "Add products before proceeding to checkout",
+        "تصفح المنتجات": "Browse Products",
+        "إتمام الطلب": "Checkout",
+        "أدخلوا بيانات التاجر والتوصيل": "Enter trader and delivery details",
+        "بيانات العميل والتوصيل": "Customer & Delivery Details",
+        "الاسم": "Name",
+        "رقم الهاتف": "Phone",
+        "العنوان": "Address",
+        "ملاحظات": "Notes",
+        "مراجعة السلة": "Review Cart",
+        "تأكيد الطلب": "Confirm Order",
+        "تسجيل الدخول": "Login",
+        "حساب الصياد للأزياء": "EL SAYAD FASHION Account",
+        "أدخل اسم المستخدم وكلمة المرور للمتابعة": "Enter username and password to continue",
+        "أهلاً بعودتكم": "Welcome Back",
+        "سجّلوا الدخول لمتابعة تجربة تسوّق مميزة واكتشاف أحدث تشكيلاتنا": "Sign in for a premium shopping experience and explore our latest collections",
+        "العودة للرئيسية": "Back to Home",
+        "اسم المستخدم": "Username",
+        "كلمة المرور": "Password",
+        "مساحة إدارة المتجر": "Store Management Area",
+        "أضف المنتجات وحدّث تفاصيلها وحالة توفرها": "Add products and update details and availability",
+        "إضافة منتج جديد": "Add New Product",
+        "إجمالي المنتجات": "Total Products",
+        "المنتجات المتاحة": "Available Products",
+        "المنتجات غير المتاحة": "Unavailable Products",
+        "تعديل": "Edit",
+        "حذف": "Delete",
+        "لا توجد منتجات": "No products found",
+        "إدارة المصنع والمبيعات": "Factory & Sales Management",
+        "راجع الطلبات الجديدة وتابع تجهيزها وشحنها حتى التسليم": "Review new orders and track preparation and delivery",
+        "العودة لإدارة المنتجات": "Back to Product Management",
+        "كل الطلبات": "All Orders",
+        "طلبات جديدة": "New Orders",
+        "قيد التجهيز": "Preparing",
+        "تم التسليم": "Delivered",
+        "ابحث باسم التاجر أو الهاتف أو المنتج": "Search by trader, phone, or product",
+        "كل الحالات": "All Statuses",
+        "مسح الفلاتر": "Clear Filters",
+        "سجل الطلبات": "Order Log",
+        "رقم": "No.",
+        "التاجر": "Trader",
+        "التواصل": "Contact",
+        "المواصفات": "Specifications",
+        "التاريخ": "Date",
+        "حالة الطلب": "Order Status",
+        "حفظ": "Save",
+        "لا توجد طلبات تطابق البحث الحالي": "No orders match the current search",
+        "تواصل معنا": "Contact Us",
+        "يسعدنا تواصلكم معنا": "We are happy to hear from you",
+        "يسعدنا استقبال استفساراتكم وطلباتكم": "We are happy to receive your questions and orders",
+        "نحن دائماً في خدمتكم": "We are always here to help",
+        "رقم التواصل": "Contact Number",
+        "للاستفسار عن المنتجات والطلبات": "For product and order inquiries",
+        "واتساب": "WhatsApp",
+        "للتواصل والاستفسار عن الأسعار": "Contact us to ask about prices",
+        "سيتم إضافة رابط الواتساب قريباً": "WhatsApp link coming soon",
+        "فيسبوك": "Facebook",
+        "تابعوا أحدث منتجاتنا وعروضنا": "Follow our latest products and offers",
+        "قريباً": "Coming soon",
+        "إنستجرام": "Instagram",
+        "شاهدوا أحدث تشكيلاتنا": "See our latest collections",
+        "شكراً لثقتكم بنا": "Thank you for trusting us",
+        "العودة للرئيسية": "Back to Home",
+        "إتمام طلب المنتج": "Place Your Order",
+        "اسم المنتج:": "Product:",
+        "السعر:": "Price:",
+        "سعر الجملة:": "Wholesale Price:",
+        "القسم:": "Category:",
+        "المقاسات:": "Sizes:",
+        "الألوان:": "Colors:",
+        "حالة المنتج:": "Product Status:",
+        "متاح للبيع": "Available",
+        "غير متاح": "Unavailable",
+        "اختر العمر واللون والمقاس": "Choose age, color, and size",
+        "أضف إلى السلة": "Add to Cart",
+        "عرض سلة التسوق": "View Cart",
+        "العودة للمنتجات": "Back to Products",
+        "العودة لتفاصيل المنتج": "Back to Product Details",
+        "تم استلام طلبك بنجاح!": "Your order was received successfully!",
+        "شكرًا لثقتك في EL SAYAD FASHION.": "Thank you for trusting EL SAYAD FASHION.",
+        "تم تسجيل طلبك، وسيتم مراجعته والتواصل معك لتأكيد التفاصيل.": "Your order has been recorded. We will review it and contact you to confirm the details.",
+        "العميل:": "Customer:",
+        "عنوان التوصيل:": "Delivery Address:",
+        "المنتج:": "Product:",
+        "العمر:": "Age:",
+        "اللون:": "Color:",
+        "المقاس:": "Size:",
+        "الكمية:": "Quantity:",
+        "السعر:": "Price:",
+        "إجمالي السلة:": "Cart Total:",
+        "الصفحة الرئيسية": "Home",
+        "خطوة أخيرة": "One Last Step",
+        "بيانات التوصيل": "Delivery Details",
+        "العودة إلى السلة": "Back to Cart",
+        "منتجات الطلب": "Order Items",
+        "الإجمالي": "Total",
+        "الإجمالي:": "Total:",
+        "عدد القطع": "Item Count",
+        "متابعة لإتمام الطلب": "Proceed to Checkout",
+        "متابعة التسوق": "Continue Shopping",
+        "سلتك فارغة حاليًا": "Your cart is currently empty",
+        "أضف المنتجات التي أعجبتك، واختر المقاس واللون المناسبين.": "Add products you like and choose the right size and color.",
+        "إدارة الكتالوج": "Catalog Management",
+        "أكمل بيانات المنتج، ويمكنك تغيير حالة توفره للبيع في أي وقت.": "Complete the product details. You can change its availability at any time.",
+        "يرجى مراجعة الحقول المحددة وتصحيح البيانات.": "Please review the highlighted fields and correct the information.",
+        "إلغاء والعودة": "Cancel and Return",
+        "منتجات متاحة للبيع": "Products Available for Sale",
+        "قائمة المنتجات": "Product List",
+        "منتج": "Products",
+        "المنتج": "Product",
+        "القسم": "Category",
+        "سعر الجملة": "Wholesale Price",
+        "الحالة": "Status",
+        "الإجراءات": "Actions",
+        "متاح": "Available",
+        "غير متاح": "Unavailable",
+        "لا توجد منتجات بعد": "No products yet",
+        "ابدأ بإضافة أول منتج إلى متجرك.": "Add your first product to your store.",
+        "إضافة أول منتج": "Add First Product",
+        "العودة إلى إدارة المنتجات": "Back to Product Management",
+        "خطأ": "Error",
+        "أدخل اسم المنتج أو وصفه": "Enter a product name or description",
+        "اسم المنتج أو وصفه": "Product name or description",
+        "مجموعة الأولادي": "Boys Collection",
+        "مجموعة البناتي": "Girls Collection",
+        "أولادي": "Boys",
+        "بناتي": "Girls",
+        "طلب المنتج": "Product Order",
+        "تم استلام الطلب": "Order Received",
+        "لا توجد طلبات": "No orders",
+        "صفحة": "Page",
+        "المجموع الفرعي": "Subtotal",
+        "الجنس": "Gender",
+        "الوصف": "Description",
+        "الصورة": "Image",
+        "حالة التوفر": "Availability",
+        "مطلوب": "Required",
+        "الرجاء إدخال": "Please enter",
+        "لا يمكن إضافة أكثر من 99 قطعة من نفس الاختيار.": "You cannot add more than 99 of the same selection.",
+        "تمت إضافة": "Added",
+        "إلى سلة التسوق.": "to your cart.",
+        "لم يتم العثور على هذا المنتج في السلة.": "This product was not found in your cart.",
+        "تم حذف المنتج من السلة.": "Product removed from cart.",
+        "تم تحديث الكمية.": "Quantity updated.",
+        "الكمية يجب أن تكون من 1 إلى 99.": "Quantity must be between 1 and 99.",
+        "سلة التسوق فارغة.": "The shopping cart is empty.",
+        "يرجى إدخال اسمك ورقم هاتفك.": "Please enter your name and phone number.",
+        "الطلبات": "Orders",
+        "متوفر": "In Stock",
+        "غير متوفر": "Out of Stock",
+        "عربي": "Arabic",
+        "English": "English",
+        "الأحدث": "Newest",
+        "اسم المستخدم": "Username",
+        "كلمة المرور": "Password",
+        "دخول إلى حسابي": "Sign In",
+        "العودة إلى المتجر": "Back to Store",
+        "DENIM COLLECTION · منذ ١٩٩٨": "DENIM COLLECTION · Since 1998",
+        "ملاحظات إضافية": "Additional Notes",
+        "الاسم بالكامل": "Full Name",
+        "اسم التاجر": "Trader Name",
+        "تأكيد الطلب": "Confirm Order",
+        "الأناقة تبدأ من هنا": "Elegance starts here",
+        "اسم المنتج": "Product Name",
+        "تفاصيل المنتج": "Product Details",
+        "السعر بالجنيه": "Price in EGP",
+        "الحالة الحالية": "Current Status",
+        "إدارة طلبات التجار": "Manage Trader Orders",
+        "ابدأ التسوق بالجملة": "Start Wholesale Shopping",
+        "للتجار وأصحاب المحلات": "For Traders and Shop Owners",
+        "تصفح موديلات الأولادي والبناتي، قارن الأسعار، واختر المقاسات والألوان والكميات المناسبة لطلبك من مكان واحد.": "Browse boys' and girls' styles, compare prices, and choose sizes, colors, and quantities for your order in one place.",
+        "لإدارة المصنع": "Factory Administration",
+        "تابع طلبات التجار، راجع بيانات كل طلب، وحدّث حالة التجهيز والشحن والتسليم من لوحة إدارة واحدة.": "Track trader orders, review each order, and update preparation, shipping, and delivery status from one dashboard.",
+        "دخول إدارة المصنع": "Factory Admin Login",
+        "اهتمام بأدق التفاصيل": "Attention to Every Detail",
+        "موديلات ومقاسات مختلفة": "Different Styles and Sizes",
+        "الصياد للأزياء": "EL SAYAD FASHION",
+        "سجل الطلبات": "Order History",
+        "راجع الطلبات الجديدة وتابع تجهيزها وشحنها حتى التسليم.": "Review new orders and track preparation and delivery through to completion.",
+        "العودة لإدارة المنتجات ←": "Back to Product Management ←",
+        "ابحث باسم التاجر أو الهاتف أو المنتج": "Search by trader, phone, or product",
+        "بحث وتصفية": "Search and Filter",
+        "سجل الطلبات (": "Order History (",
+        "اسم التاجر أو الهاتف أو المنتج": "Trader name, phone, or product",
+        "جنيه للقطعة": "EGP per item",
+        "جنيه": "EGP",
+        "الصياد للأزياء": "EL SAYAD FASHION",
+        "اكتشفوا مجموعاتنا": "Discover Our Collections",
+        "اكتشفوا أحدث موديلات الصياد للأزياء": "Discover the latest EL SAYAD FASHION styles",
+        "اختروا ما يناسبكم": "Choose what suits you",
+        "تصفحوا موديلاتنا الجديدة": "Browse our latest styles",
+        "قسم الأولادي": "Boys' Section",
+        "قسم البناتي": "Girls' Section",
+        "تشكيلات جينز أطفال": "Children's Denim Collections",
+        "بجودة تناسب البيع بالجملة": "with quality suited to wholesale",
+        "استمتعوا بأجود الخامات وأحدث التصميمات": "Enjoy premium fabrics and the latest designs",
+        "رقم التليفون": "Phone Number",
+        "اكتب اسم التاجر": "Enter the trader's name",
+        "اكتب رقم التليفون": "Enter the phone number",
+        "اكتب المحافظة والمدينة والشارع ورقم المبنى": "Enter governorate, city, street, and building number",
+        "اكتب الكمية المطلوبة": "Enter the requested quantity",
+        "عمر الطفل": "Child's Age",
+        "عمر الطفل:": "Child's Age:",
+        "الكمية المطلوبة": "Requested Quantity",
+        "عنوان التوصيل": "Delivery Address",
+        "اسم التاجر": "Trader Name",
+        "اختر العمر": "Select age",
+        "اختر": "Select",
+        "بناطيل جينز": "Jeans",
+        "جواكت جينز": "Denim Jackets",
+        "قمصان جينز": "Denim Shirts",
+        "شورتات جينز": "Denim Shorts",
+        "أطقم جينز": "Denim Sets",
+        "فيست جينز": "Denim Vests",
+        "جيبات جينز": "Denim Skirts",
+        "فساتين جينز": "Denim Dresses",
+        "طلب جديد": "New Order",
+        "تم تأكيد الطلب": "Order Confirmed",
+        "تم الشحن": "Shipped",
+        "ملغي": "Cancelled",
+        "متاح للبيع": "Available for Sale",
+        "وصف المنتج": "Product Description",
+        "نوع المنتج": "Product Type",
+        "القسم الرئيسي": "Main Category",
+        "صورة المنتج": "Product Image",
+        "اكتب اسم المنتج أو وصفه": "Enter a product name or description",
+        "من فضلك أدخل رقم تليفون صحيح.": "Please enter a valid phone number.",
+        "من فضلك أدخل رقم تليفون صحيح": "Please enter a valid phone number",
+        "تفاصيل الطلب": "Order Details",
+        "تفاصيل المنتج": "Product Details",
+        "قيمة الطلب": "Order Total",
+        "السعر الإجمالي": "Total Price",
+        "حذف المنتج من السلة": "Remove item from cart",
+        "لون المنتج": "Product Color",
+        "القسم:": "Category:",
+        "إلغاء الفلتر": "Clear Filters",
+        "لم يتم العثور على هذا المنتج في السلة.": "This item was not found in your cart.",
+        "تم تحديث الكمية.": "Quantity updated.",
+        "تم حذف المنتج من السلة.": "Item removed from cart.",
+        "سلة التسوق فارغة.": "Your shopping cart is empty.",
+        "اختروا القسم المناسب واكتشفوا موديلاتنا الجديدة": "Choose a category and discover our latest styles",
+        "أهلاً بكم في الصياد للأزياء": "Welcome to EL SAYAD FASHION",
+        "تشكيلات جينز أطفال بجودة تناسب البيع بالجملة": "Premium children's denim collections for wholesale",
+        "موديلات تناسب جميع الأعمار والمناسبات": "Styles for all ages and occasions",
+        "خدمة مرنة تناسب التاجر والعملاء": "Flexible service for traders and customers",
+        "خامات واعدة تتحمل الاستخدام اليومي": "Durable fabrics for everyday use",
+        "تصفحوا أحدث تشكيلاتنا": "Browse our latest collections",
+        "عدد المنتجات:": "Products:",
+        "ابحث عن منتج:": "Search for a product:",
+        "اسم المنتج أو وصفه": "Product name or description",
+        "العودة إلى المتجر": "Back to Store",
+        "السلة": "Cart",
+        "الطلبات الجديدة": "New Orders",
+        "طلبات قيد التجهيز": "Orders Being Prepared",
+        "طلبات تم تسليمها": "Delivered Orders",
+        "سعر المنتج": "Product Price",
+        "المجموع الكلي": "Grand Total",
+        "مقاس ": "Size ",
+        "العمر ": "Age ",
+        "اللون ": "Color ",
+        "السعر ": "Price ",
+        "الكمية ": "Quantity ",
+        "المنتج ": "Product ",
+        "الاسم ": "Name ",
+        "عنوان التوصيل ": "Delivery Address ",
+        "موديلات متنوعة للتجار وشركاء التوزيع": "A wide range of styles for traders and distribution partners",
+        "تصفح جميع المنتجات": "Browse All Products",
+        "اختاروا القسم المناسب واكتشفوا أحدث الموديلات": "Choose a category and discover the latest styles",
+        "ملابس الأولادي": "Boys' Clothing",
+        "ملابس البناتي": "Girls' Clothing",
+        "ملابس جينز عصرية": "Modern Denim Clothing",
+        "وأناقة تناسب كل يوم": "and style for every day",
+        "تصفح قسم الأولادي": "Browse Boys' Clothing",
+        "أجمل موديلات الجينز": "Our Best Denim Styles",
+        "لإطلالة مميزة وأنيقة": "for a distinctive, elegant look",
+        "تصفح قسم البناتي": "Browse Girls' Clothing",
+        "جودة مضمونة": "Guaranteed Quality",
+        "تشكيلة متنوعة": "A Wide Selection",
+        "ثقة تدوم": "Trust That Lasts",
+        "أضف المنتجات وحدّث تفاصيلها وحالة توفرها.": "Add products and update their details and availability.",
+        "ابدأ بإضافة أول منتج إلى متجرك.": "Add your first product to your store.",
+        "هل تريد حذف هذا المنتج؟": "Do you want to delete this product?",
+        "طلبات التجار": "Trader Orders",
+        "طلبات جديدة": "New Orders",
+        "قيد التجهيز": "Preparing",
+        "تم الشحن": "Shipped",
+        "تم التسليم": "Delivered",
+        "ملغي": "Cancelled",
+        "المنتجات المتاحة": "Available Products",
+        "إجمالي المنتجات": "Total Products",
+        "المتجر": "Store",
+        "التالي": "Next",
+        "السابق": "Previous",
+        "اكتب اسم التاجر": "Enter trader name",
+        "اكتب رقم التليفون": "Enter phone number",
+        "اكتب المحافظة والمدينة والشارع ورقم المبنى": "Enter governorate, city, street, and building number",
+        "اللون:": "Color:",
+        "المقاس:": "Size:",
+        "الكمية:": "Quantity:",
+        "الإجمالي": "Total",
+        "تمت إضافة المنتج إلى سلة التسوق.": "Product added to your cart.",
+        "تمت إضافة المنتج": "Product added",
+        "من فضلك أدخل رقم تليفون صحيح.": "Please enter a valid phone number.",
+        "تعذر إتمام الطلب.": "Unable to complete the order.",
+        "العمر يجب أن يكون": "Age must be",
+        "مقاس المنتج": "Product Size",
+        "لون المنتج": "Product Color",
+        "الإجمالي ": "Total ",
+        " جنيه": " EGP",
+        " ريال": " SAR",
+        "ماركة الصياد": "EL SAYAD · FASHION",
+        "مجموعة الدنيم": "DENIM COLLECTION",
+        "ملابس الأولادي": "Boys' Clothing",
+        "الصفحة الرئيسية": "Home",
+        "جميع المنتجات": "All Products",
+        "الرجوع للمنتجات": "Back to Products",
+        "إلغاء": "Cancel",
+        "تعديل المنتج": "Edit Product",
+        "إضافة منتج": "Add Product",
+        "الطلبات:": "Orders:",
+        "جنيه في انتظار الترجمة": "EGP",
+        "واختاروا ما يناسبكم": "and choose what suits you",
+        "متابعة لإتمام الطلب": "Proceed to Checkout",
+        "منتج مميز من مجموعة الصياد للأزياء.": "A special product from the EL SAYAD FASHION collection.",
+        "سجّلوا الدخول لمتابعة تجربة تسوّق مميزة واكتشاف أحدث تشكيلاتنا.": "Sign in for a premium shopping experience and discover our latest collections.",
+        "أدخل اسم المستخدم وكلمة المرور للمتابعة.": "Enter your username and password to continue.",
+        "هذا الحقل مطلوب.": "This field is required.",
+        "أدخل قيمة صحيحة.": "Enter a valid value.",
+        "أدخل رقمًا صحيحًا.": "Enter a whole number.",
+        "أدخل رقمًا صالحًا.": "Enter a valid number.",
+        "تغيرت خيارات أحد المنتجات. راجع اختياراتك في السلة.": "A product option has changed. Please review your cart.",
+        "تم تحديث حالة الطلب رقم": "Order status updated for order",
+        "تعذر تحديث حالة الطلب. حاول مرة أخرى.": "Could not update the order status. Please try again.",
+        "تمت إضافة «": "Added “",
+        "» إلى سلة التسوق.": "” to your cart.",
+        "تمت إضافة المنتج «": "Added product “",
+        "» بنجاح.": "” successfully.",
+        "تم تحديث المنتج «": "Updated product “",
+        "تم حذف المنتج «": "Deleted product “",
+        "سنة": "years",
+        " سنة": " years",
+        "للتجار وشركاء التوزيع": "for traders and distribution partners",
+        "المقاسات والألوان والكميات المناسبة لطلبك من مكان واحد.": "the right sizes, colors, and quantities for your order, all in one place.",
+        "قارن الأسعار، واختر": "compare prices, and choose",
+        "تابع طلبات التجار، راجع بيانات كل طلب، وحدّث حالة التجهيز والشحن والتسليم من لوحة إدارة واحدة.": "Track trader orders, review each order, and update preparation, shipping, and delivery from one dashboard.",
+        "أكمل بيانات المنتج، ويمكنك تغيير حالة توفره للبيع في أي وقت.": "Complete the product details. You can change its availability at any time.",
+        "حفظ المنتج": "Save Product",
+        "حفظ التعديلات": "Save Changes"
+    };
+
+    const enToAr = Object.fromEntries(
+        Object.entries(arToEn).map(([ar, en]) => [en, ar])
+    );
+
+    function replaceTextNodes(language) {
+        const map = language === "en" ? arToEn : enToAr;
+        const replacements = Object.entries(map).sort((a, b) => b[0].length - a[0].length);
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        let node;
+        while ((node = walker.nextNode())) {
+            const original = node.nodeValue;
+            const trimmed = original.trim();
+            if (!trimmed) continue;
+            if (map[trimmed]) {
+                node.nodeValue = original.replace(trimmed, map[trimmed]);
+                continue;
+            }
+            let translated = original;
+            for (const [source, target] of replacements) {
+                if (!/[\s:،.!؟]/.test(source)) continue;
+                if (translated.includes(source)) {
+                    translated = translated.split(source).join(target);
+                }
+            }
+            node.nodeValue = translated;
+        }
+
+        document.querySelectorAll("[placeholder], [title], [aria-label], [alt], [onsubmit], input[type='submit'], input[type='button']").forEach((element) => {
+            ["placeholder", "title", "aria-label", "alt", "onsubmit", "value"].forEach((attribute) => {
+                const value = element.getAttribute(attribute);
+                if (!value) return;
+                if (map[value]) {
+                    element.setAttribute(attribute, map[value]);
+                    return;
+                }
+                let translated = value;
+                for (const [source, target] of replacements) {
+                    if (!/[\s:،.!؟]/.test(source)) continue;
+                    if (translated.includes(source)) translated = translated.split(source).join(target);
+                }
+                if (translated !== value) element.setAttribute(attribute, translated);
+            });
+        });
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+        const language = document.documentElement.dataset.language || "ar";
+        document.documentElement.lang = language === "ar" ? "ar" : "en";
+        document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+        replaceTextNodes(language);
+        const title = document.title.trim();
+        const titleMap = {
+            "الصياد للأزياء | EL SAYAD FASHION": "EL SAYAD FASHION",
+            "المنتجات | EL SAYAD FASHION": "Products | EL SAYAD FASHION",
+            "تواصل معنا | EL SAYAD FASHION": "Contact Us | EL SAYAD FASHION",
+            "سلة التسوق | EL SAYAD FASHION": "Shopping Cart | EL SAYAD FASHION",
+            "إتمام الطلب | EL SAYAD FASHION": "Checkout | EL SAYAD FASHION",
+            "تسجيل الدخول | EL SAYAD FASHION": "Login | EL SAYAD FASHION",
+            "طلبات التجار | EL SAYAD FASHION": "Trader Orders | EL SAYAD FASHION",
+            "إدارة المنتجات | EL SAYAD FASHION": "Manage Products | EL SAYAD FASHION",
+            "طلب المنتج | EL SAYAD FASHION": "Product Order | EL SAYAD FASHION",
+            "تم استلام الطلب | EL SAYAD FASHION": "Order Received | EL SAYAD FASHION"
+        };
+        if (titleMap[title]) {
+            document.title = language === "en" ? titleMap[title] : title;
+        } else {
+            const titleTranslations = Object.entries(language === "en" ? arToEn : enToAr)
+                .sort((a, b) => b[0].length - a[0].length);
+            for (const [source, target] of titleTranslations) {
+                if (document.title.includes(source)) {
+                    document.title = document.title.split(source).join(target);
+                }
+            }
+        }
+
+        const switcher = document.createElement("div");
+        switcher.className = "language-switcher";
+        switcher.innerHTML =
+            '<a class="' + (language === "ar" ? "active" : "") + '" href="/set-language/?language=ar&next=' +
+            encodeURIComponent(window.location.pathname + window.location.search) + '">عربي</a>' +
+            '<a class="' + (language === "en" ? "active" : "") + '" href="/set-language/?language=en&next=' +
+            encodeURIComponent(window.location.pathname + window.location.search) + '">English</a>';
+        switcher.style.cssText =
+            "display:inline-flex;align-items:center;gap:4px;margin:4px;padding:4px;border-radius:999px;background:#14263b;white-space:nowrap";
+        switcher.querySelectorAll("a").forEach((link) => {
+            link.style.cssText =
+                "color:#fff;text-decoration:none;font:bold 12px Tahoma,Arial;padding:8px 10px;border-radius:999px;display:inline-block";
+        });
+        const active = switcher.querySelector(".active");
+        if (active) active.style.background = "#d5ad62";
+
+        let nav = document.querySelector("header nav, body > nav, nav");
+        if (!nav) {
+            let header = document.querySelector("body > header");
+            if (!header) {
+                header = document.createElement("header");
+                header.className = "language-header";
+                document.body.insertBefore(header, document.body.firstChild);
+                header.style.cssText =
+                    "display:flex;justify-content:flex-end;align-items:center;min-height:56px;padding:8px 5%;background:#14263b;border-bottom:3px solid #c6a15b";
+            }
+            nav = document.createElement("nav");
+            nav.className = "language-nav";
+            nav.style.cssText = "display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap";
+            header.appendChild(nav);
+        }
+        nav.appendChild(switcher);
+    });
+})();

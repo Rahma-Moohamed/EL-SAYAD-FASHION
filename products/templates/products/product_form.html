@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 {% load static %}
-<html lang="ar" dir="rtl">
+<html lang="{% if current_language == 'en' %}en{% else %}ar{% endif %}" dir="{% if current_language == 'en' %}ltr{% else %}rtl{% endif %}" data-language="{{ current_language }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -39,16 +39,7 @@
     <link rel="stylesheet" href="{% static 'products/storefront.css' %}">
 </head>
 <body>
-    <header>
-        <a href="{% url 'manage_products' %}">EL SAYAD · FASHION</a>
-        <nav class="storefront-nav" aria-label="تنقل الإدارة">
-            <a href="{% url 'home' %}">المتجر</a>
-            <a href="{% url 'manage_products' %}">إدارة المنتجات</a>
-            {% if perms.products.view_order %}<a href="{% url 'manage_orders' %}">الطلبات</a>{% endif %}
-            {% if perms.products.view_purchaseorder %}<a href="{% url 'manage_dashboard' %}">التقارير</a>{% endif %}
-            <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">تسجيل الخروج</button></form>
-        </nav>
-    </header>
+    <header><a href="{% url 'manage_products' %}">EL SAYAD · FASHION</a></header>
     <main>
         <a class="back" href="{% url 'manage_products' %}">← العودة إلى إدارة المنتجات</a>
         <section class="card">

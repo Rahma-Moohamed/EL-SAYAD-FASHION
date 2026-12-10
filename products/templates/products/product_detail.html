@@ -1,7 +1,7 @@
 
 <!DOCTYPE html>
 {% load static %}
-<html lang="ar" dir="rtl">
+<html lang="{% if current_language == 'en' %}en{% else %}ar{% endif %}" dir="{% if current_language == 'en' %}ltr{% else %}rtl{% endif %}" data-language="{{ current_language }}">
 
 <head>
     <meta charset="UTF-8">
@@ -247,12 +247,20 @@
     
         .availability { display: inline-block; padding: 6px 11px; border-radius: 999px; background: #edf8f1; color: #24633b; font-size: 13px; font-weight: bold; }
 
+{% include 'products/_cart_nav_style.html' %}
+        nav .cart-link {
+            --cart-badge-bg: #a47c45;
+            --cart-badge-color: #ffffff;
+            --cart-badge-empty-bg: #ece7dc;
+            --cart-badge-empty-color: #263445;
+        }
     </style>
     <link rel="stylesheet" href="{% static 'products/site-background.css' %}">
     <link rel="stylesheet" href="{% static 'products/storefront.css' %}">
 </head>
 
 <body>
+<script src="{% static 'products/language-switcher.js' %}" defer></script>
 
 <a class="skip-link" href="#main-content">تخطي إلى المحتوى</a>
 <header>
@@ -264,13 +272,7 @@
     <a href="{% url 'home' %}">الرئيسية</a>
     <a href="{% url 'boys' %}">أولادي</a>
     <a href="{% url 'girls' %}">بناتي</a>
-    <a href="{% url 'product_list' %}">كل المنتجات</a>
     <a href="{% url 'cart' %}">سلة التسوق</a>
-    {% if user.is_authenticated %}<a href="{% url 'my_orders' %}">طلباتي وتتبع الشحنات</a>{% endif %}
-    {% if not user.is_authenticated %}
-        <a href="{% url 'login' %}">تسجيل الدخول</a>
-        <a href="{% url 'register' %}">إنشاء حساب</a>
-    {% endif %}
 </nav>
 
 <main class="container" id="main-content">

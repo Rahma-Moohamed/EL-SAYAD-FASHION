@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 {% load static %}
-<html lang="ar" dir="rtl">
+<html lang="{% if current_language == 'en' %}en{% else %}ar{% endif %}" dir="{% if current_language == 'en' %}ltr{% else %}rtl{% endif %}" data-language="{{ current_language }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -38,12 +38,8 @@
     <link rel="stylesheet" href="{% static 'products/storefront.css' %}">
 </head>
 <body>
-    <a class="skip-link" href="#main-content">تخطي إلى المحتوى</a>
-    <header>
-        <a class="brand" href="{% url 'home' %}">EL SAYAD · FASHION</a>
-        {% include 'products/storefront_navigation.html' %}
-    </header>
-    <main id="main-content">
+    <header><a href="{% url 'home' %}">EL SAYAD · FASHION</a></header>
+    <main>
         <span class="eyebrow">خطوة أخيرة</span>
         <h1>إتمام الطلب</h1>
         <div class="layout">

@@ -1,9 +1,7 @@
 import csv
 import hashlib
-from datetime import datetime, time, timedelta
 from decimal import Decimal
 from functools import wraps
-from zoneinfo import ZoneInfo
 
 from django.conf import settings
 from django.contrib import messages
@@ -23,16 +21,7 @@ from django.shortcuts import redirect, render, get_object_or_404
 from django.utils import timezone
 from django.views.decorators.http import require_GET, require_http_methods, require_POST
 
-from .models import (
-    CustomerProfile,
-    PaymentTransaction,
-    Product,
-    PurchaseOrder,
-    Order,
-    StockVariant,
-    StoredMedia,
-    CATEGORY_CHOICES,
-)
+from .models import Product, Order, CATEGORY_CHOICES
 from .forms import (
     CartQuantityForm,
     CheckoutForm,
@@ -46,6 +35,23 @@ from .forms import (
     OrderStatusForm,
     parse_product_options,
 )
+
+
+def set_language(request):
+    language = request.GET.get('language', 'ar').strip().lower()
+    if language not in {'ar', 'en'}:
+        language = 'ar'
+
+    request.session['language'] = language
+
+    next_url = request.GET.get('next') or request.META.get('HTTP_REFERER') or reverse('home')
+    if not url_has_allowed_host_and_scheme(
+        next_url,
+        allowed_hosts={request.get_host()},
+        require_https=request.is_secure(),
+    ):
+        next_url = reverse('home')
+    return redirect(next_url)
 
 
 REPORTING_TIME_ZONE = ZoneInfo('Africa/Cairo')
@@ -278,51 +284,7 @@ def create_order(request, id):
 
 
 def _get_cart_items(request):
-    cart = request.session.get('cart', {})
-    if not isinstance(cart, dict):
-        cart = {}
-        request.session['cart'] = cart
-
-    product_ids = [
-        item.get('product_id')
-        for item in cart.values()
-        if isinstance(item, dict)
-    ]
-    products = Product.objects.filter(id__in=product_ids, available=True)
-    products_by_id = {product.id: product for product in products}
-    items = []
-    cleaned_cart = {}
-    total = Decimal('0.00')
-
-    for line_id, saved_item in cart.items():
-        if not isinstance(saved_item, dict):
-            continue
-        product = products_by_id.get(saved_item.get('product_id'))
-        if product is None:
-            continue
-
-        quantity = saved_item.get('quantity', 1)
-        age = saved_item.get('age')
-        size = saved_item.get('size', '')
-        color = saved_item.get('color', '')
-        item_total = product.price * quantity
-        item = {
-            'key': line_id,
-            'product': product,
-            'age': age,
-            'size': size,
-            'color': color,
-            'quantity': quantity,
-            'total': item_total,
-        }
-        items.append(item)
-        cleaned_cart[line_id] = saved_item
-        total += item_total
-
-    if cleaned_cart != cart:
-        request.session['cart'] = cleaned_cart
-
-    return items, total
+    return get_cart_items(request)
 
 
 @require_POST

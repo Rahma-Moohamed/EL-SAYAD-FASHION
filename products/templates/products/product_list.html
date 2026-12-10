@@ -1,7 +1,7 @@
 
 <!DOCTYPE html>
 {% load static %}
-<html lang="ar" dir="rtl">
+<html lang="{% if current_language == 'en' %}en{% else %}ar{% endif %}" dir="{% if current_language == 'en' %}ltr{% else %}rtl{% endif %}" data-language="{{ current_language }}">
 
 <head>
     <meta charset="UTF-8">
@@ -394,12 +394,14 @@
         .page-banner h2, .page-banner p { color: #fff; }
         .page-banner p { color: #f0d59c; }
 
+{% include 'products/_cart_nav_style.html' %}
 </style>
     <link rel="stylesheet" href="{% static 'products/site-background.css' %}">
     <link rel="stylesheet" href="{% static 'products/storefront.css' %}">
 </head>
 
 <body>
+<script src="{% static 'products/language-switcher.js' %}" defer></script>
 
     <a class="skip-link" href="#main-content">تخطي إلى المحتوى</a>
     <!-- HEADER -->
@@ -435,9 +437,6 @@
                 تواصل معنا
             </a>
             <a href="{% url 'cart' %}">سلة التسوق</a>
-            {% if user.is_authenticated %}
-                <a href="{% url 'my_orders' %}">طلباتي وتتبع الشحنات</a>
-            {% endif %}
             {% if user.is_staff %}
                 <a class="account-link" href="{% url 'manage_products' %}">إدارة المنتجات</a>
             {% endif %}
